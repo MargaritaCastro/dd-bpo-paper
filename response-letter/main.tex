@@ -360,7 +360,9 @@ The DP model of Section~3.1 is original, and we now say so after Example~1. Othe
 }
 
 \cresponse{
-TODO
+We thank the reviewer for this comment. Section~3.2 now ends with a paragraph that compares model (3) with the formulation of Capelli et al.\ (2026), which is obtained from a DNNF circuit compiled from a Boolean formula over the vertex and hyperedge variables. The paragraph states what the compact encoding adds: it is built directly from the hypergraph with one layer per vertex, its size is governed by the valid-antichain width, and its path structure is what the cut-generating LP (Section~5) and the facet check (Section~7) use. It also notes that the purpose differs, since we build DDs over small local supports of general instances to separate cuts. We now write DNNF instead of d-DNNF throughout the paper.
+
+\todomc{Pending: cite [9] in the abstract and introduction (Section 1).}
 }
 
 \ccomment{
@@ -585,9 +587,9 @@ TODO
 }
 
 \cresponse{
-We thank the reviewer for these suggestions. We have replaced Example~1 with a richer instance with five vertices and three overlapping hyperedges, whose compact DD has up to four nodes per layer. The example now lists the active hyperedge sets and the sets $\mathcal{L}_i$, explains one state transition, and shows root-terminal paths together with their points $(\mathbf{z}_v,\mathbf{z}_e)$.
+We thank the reviewer for these suggestions. We have replaced Example~1 with a richer instance with five vertices and three overlapping hyperedges, whose compact DD has up to four nodes per layer. The example now lists the active hyperedge sets and the sets $\mathcal{L}_i$, explains one state transition, and shows root-terminal paths together with their points $(\mathbf{z}_v,\mathbf{z}_e)$. Section~3.2 now includes Example~2, which uses the same instance to list the sets $\Gamma$ for a vertex and for each hyperedge, and shows an arc that fixes three variables at once.
 
-\todomc{Pending: use the new example to illustrate the $\Gamma$ sets (Section 3.2) and reduced hyperedges and valid antichains (Section 4.1).}
+\todomc{Pending: use the new example to illustrate reduced hyperedges and valid antichains (Section 4.1).}
 }
 
 \ccomment{
