@@ -23,17 +23,17 @@ Then, we say that an arc $a=(u,u')$ is a tight arc if it belongs to at least one
 \caption{\textsc{DD-DimensionCertificate}}
 \label{alg:dd_dimension_audit}
 \begin{algorithmic}[1]
-\Require Exact DD $B=(N,A)$, valid inequality $\bpi^\top \bz\le \pi_0$ with $F(\bpi)\neq \emptyset$ 
+\Require DD $B=(N,A)$ \crev{representing $Q$}, valid inequality $\bpi^\top \bz\le \pi_0$ with $F(\bpi)\neq \emptyset$ 
 \Ensure Dimension of  $F(\bpi)$
 \State Create the sub-diagram $B^\pi= (N^\pi, A^\pi)$ induced by $A^\pi$ \label{line:dim:create_dd}
 \State Set $\rep[u]\gets$ undefined for all $u\in N^\pi$,  $\rep[r]\gets \bzero$, and $\M\gets\emptyset$
 \For{each layer $i \in \{1, \ldots, n\}$}
     \For{each arc $a=(u,u')\in A^\pi_i$}
-        \State $\operatorname{cand}\gets \rep[u]+\chi(a)$\label{line:dim:create_candidate}
+        \State $\crev{\mathit{cand}}\gets \rep[u]+\chi(a)$\label{line:dim:create_candidate}
         \If{$\rep[u']$ is undefined} 
-            \State $\rep[u']\gets \operatorname{cand}$ \label{line:dim:set_candidate}
+            \State $\rep[u']\gets \crev{\mathit{cand}}$ \label{line:dim:set_candidate}
         \Else
-            \State add $\operatorname{cand}-\rep[u']$ to $\M$ \label{line:dim:add_to_M}
+            \State add $\crev{\mathit{cand}}-\rep[u']$ to $\M$ \label{line:dim:add_to_M}
         \EndIf
     \EndFor
 \EndFor
@@ -41,7 +41,7 @@ Then, we say that an arc $a=(u,u')$ is a tight arc if it belongs to at least one
 \end{algorithmic}
 \end{algorithm}
 
-Our DD-based dimension certificate algorithm, summarized in Algorithm \ref{alg:dd_dimension_audit}, uses the sub-diagram $B^\pi= (N^\pi, A^\pi)$ of $B$ induced by the tight arcs $A^\pi$ (i.e., $N^\pi =\{r\}\cup \{ u \in N: \ \exists a \in A^\pi \text{ s.t. $a\in \Ain(u)$ } \}$) (line \ref{line:dim:create_dd}). The algorithm traverses $B^\pi$ starting at the root $r$ and maintains, for each node $u\in N^\pi$, a representative vector $\rep[u]$ equal to the encoding $z(p_u)$ of a single tight prefix path from $r$ to $u$. It starts from $\rep[r]=\bzero$ and processes the tight arcs layer by layer, so that $\rep[u]$ is already available when the outgoing arcs of $u$ are examined. When a tight arc $a=(u,u')$ reaches $u'$ for the first time, the algorithm fixes $\rep[u']=\rep[u]+\chi(a)$, extending the prefix chosen for $u$ along $a$ (lines \ref{line:dim:create_candidate}--\ref{line:dim:set_candidate}); these first-visit arcs form a spanning tree of $B^\pi$ rooted at $r$. Every other tight arc into an already-represented node $u'$ yields an alternative tight prefix reaching $u'$, and the discrepancy $\operatorname{cand}-\rep[u']=(\rep[u]+\chi(a))-\rep[u']$ between the two encodings is added to the matrix $\M$ (lines \ref{line:dim:create_candidate} and \ref{line:dim:add_to_M}). As shown by Lemma \ref{lem:dd_dimension_invariant} and Theorem \ref{thm:dimension_certificate}, each such vector is a difference of two tight \rt\ path vectors, and these differences span their entire linear space; hence the algorithm returns $\operatorname{rank}(\M)$, which equals the dimension of $F(\bpi)$. The proof uses the concatenation operation $\circ$ to augment a path: if $p' = (a_1,\ldots, a_k)$ is a partial path with $k$ arcs, then  $p = p' \circ a = (a_1,\ldots, a_k, a)$.
+Our DD-based dimension certificate algorithm, summarized in Algorithm \ref{alg:dd_dimension_audit}, uses the sub-diagram $B^\pi= (N^\pi, A^\pi)$ of $B$ induced by the tight arcs $A^\pi$ (i.e., $N^\pi =\{r\}\cup \{ u \in N: \ \exists a \in A^\pi \text{ s.t. $a\in \Ain(u)$ } \}$) (line \ref{line:dim:create_dd}). The algorithm traverses $B^\pi$ starting at the root $r$ and maintains, for each node $u\in N^\pi$, a representative vector $\rep[u]$ equal to the encoding $z(p_u)$ of a single tight prefix path from $r$ to $u$. It starts from $\rep[r]=\bzero$ and processes the tight arcs layer by layer, so that $\rep[u]$ is already available when the outgoing arcs of $u$ are examined. When a tight arc $a=(u,u')$ reaches $u'$ for the first time, the algorithm fixes $\rep[u']=\rep[u]+\chi(a)$, extending the prefix chosen for $u$ along $a$ (lines \ref{line:dim:create_candidate}--\ref{line:dim:set_candidate}); these first-visit arcs form a spanning tree of $B^\pi$ rooted at $r$. Every other tight arc into an already-represented node $u'$ yields an alternative tight prefix reaching $u'$, and the discrepancy $\crev{\mathit{cand}}-\rep[u']=(\rep[u]+\chi(a))-\rep[u']$ between the two encodings\crev{, where $\mathit{cand}$ is the candidate vector computed in line~\ref{line:dim:create_candidate},} is added to the \crev{set} $\M$ (lines \ref{line:dim:create_candidate} and \ref{line:dim:add_to_M}). As shown by Lemma \ref{lem:dd_dimension_invariant} and Theorem \ref{thm:dimension_certificate}, each such vector is a difference of two tight \rt\ path vectors, and these differences span their entire linear space; hence the algorithm returns $\operatorname{rank}(\M)$\crev{ (i.e., the dimension of $\operatorname{span}(\M)$)}, which equals the dimension of $F(\bpi)$. The proof uses the concatenation operation $\circ$ to augment a path: if $p' = (a_1,\ldots, a_k)$ is a partial path with $k$ arcs, then  $p = p' \circ a = (a_1,\ldots, a_k, a)$.
 
 
 \begin{lemma}
@@ -51,7 +51,7 @@ In Algorithm~\ref{alg:dd_dimension_audit}, every representative vector $\rep[u]$
 
 \begin{proof}
 We proceed by induction over the layers. The claim is immediate at the root $r$, where
-$\rep[r]=\bzero$, which corresponds to $z(r)$ and $\bzero \in \operatorname{span}(\M)$ for any matrix $\M$. Then, consider the hypothesis true for all nodes in layer $N^\pi_i$, and take any arc $a=(u,u')\in A^\pi$ with $ u \in N^\pi_i$,  $p=p'\circ a$, with $p'\in\Paths_\pi(r,u)$. Then, $z(p)=z(p')+\chi(a)$, and, by the induction hypothesis, $z(p')-\rep[u]\in\operatorname{span}(\M)$.
+$\rep[r]=\bzero$, which corresponds to $z(r)$ and $\bzero \in \operatorname{span}(\M)$ for any \crev{set of vectors} $\M$. Then, consider the hypothesis true for all nodes in layer $N^\pi_i$, and take any arc $a=(u,u')\in A^\pi$ with $ u \in N^\pi_i$,  $p=p'\circ a$, with $p'\in\Paths_\pi(r,u)$. Then, $z(p)=z(p')+\chi(a)$, and, by the induction hypothesis, $z(p')-\rep[u]\in\operatorname{span}(\M)$.
 
 If $\rep[u']$ is undefined, the algorithm sets $\rep[u']=\rep[u]+\chi(a)=z(p_u\circ a)$, with $p_u\circ a\in\Paths_\pi(r,u')$, which establishes the first claim for $u'$. Hence 
 $z(p)-\rep[u']
@@ -98,12 +98,12 @@ We now adapt Algorithm \ref{alg:dd_dimension_audit} to the compact DD encoding f
 Section~\ref{sec:dds_for_bpo}, that
 $\E_1(a)$ is the set of hyperedge variables $\bz_e$ assigned value one on arc $a\in A$. Then, for an arc $a\in A$, we redefine $\chi(a) = \be^{\var(a)}+\sum_{f\in\mathcal{E}_1(a)}\be^{f}$ when  $\val(a)=1$ and $\chi(a)=\bzero$ otherwise. Thus, $\chi(a)$ is a vector of dimension $|V|+|E|$ that accounts for both vertex and hyperedge variables assigned in such an arc. 
 %The scalar arc length of $a \in A$ is given by $\ell_\pi(a) =\bpi^\top\chi(a)$, where $\bpi^\top\chi(a) = \pi_{\var(a)} +\sum_{f\in\mathcal{E}_1(a)} \pi_f$ if $\val(a)=1$ and zero otherwise. 
-The rest of the definitions and steps of the algorithm (e.g., $\ell_\pi(a)$) follow from the new  $\chi(a)$ definition. Note that since $MP_G$ has full dimension (i.e., $\dim(MP_G)=|V|+|E|$)~\cite{del2017polyhedral}, any valid inequality is facet-defining for $MP_G$ if Algorithm~\ref{alg:dd_dimension_audit} returns $|V|+|E|-1$.
+The rest of the definitions and steps of the algorithm (e.g., $\ell_\pi(a)$) follow from the new  $\chi(a)$ definition. Note that since $\MP_G$ has full dimension (i.e., $\dim(\MP_G)=|V|+|E|$)~\cite{del2017polyhedral}, any valid inequality is facet-defining for $\MP_G$ if Algorithm~\ref{alg:dd_dimension_audit} returns $|V|+|E|-1$.
 
 \subsection{The $I_K$ certificate and zero lifting}
 \label{subsec:local_facet_zero_lifting}
 
-Algorithm \ref{alg:dd_dimension_audit} provides a global facet test for $MP_G$ when applied to the hypergraph instance $ G = (V,E)$; however, it is impractical for large instances. We therefore use the certificate over local supports used for cut generation (see Section \ref{sec:dd_separation}), and the zero-lifting theory~\cite{del2017polyhedral}. The resulting test is conservative: if it succeeds, the cut is certified to be a global facet of $MP_G$; if it fails, the global status is unknown.
+Algorithm \ref{alg:dd_dimension_audit} provides a global facet test for $\MP_G$ when applied to the hypergraph instance $ G = (V,E)$; however, it is impractical for large instances. We therefore use the certificate over local supports used for cut generation (see Section \ref{sec:dd_separation}), and the zero-lifting theory~\cite{del2017polyhedral}. The resulting test is conservative: if it succeeds, the cut is certified to be a global facet of $\MP_G$; if it fails, the global status is unknown.
 
 Del Pia and Khajavirad~\cite{del2017polyhedral} show that when a local support is an inducing section hypergraph, a zero-lifted local facet remains facet-defining for the larger multilinear polytope if and only if it is maximal for the larger hypergraph. Their Corollary~6 can be used as a conservative certificate even when the original support is not inducing by completing the support with the required intersection hyperedges, auditing the cut on this completed support, and then checking maximality.
 
