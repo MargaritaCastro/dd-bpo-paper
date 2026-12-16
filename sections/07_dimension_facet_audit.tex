@@ -1,4 +1,4 @@
-\section{Dimension and facet audit for DD cuts} 
+\section{Dimension and \crev{facet check} for DD cuts} 
 \label{sec:dimension_facet_audit}
 
 %DDs have a wide variety of uses in mathematical programming \cite{castroCireBeck2022survey}, ranging from cut generation \cite{behle2007,tjandraatmadjaVanHoeve2019target,castroCireBeck2022cutLift} to facet enumeration \cite{behle2007facets}. 
@@ -29,11 +29,11 @@ Then, we say that an arc $a=(u,u')$ is a tight arc if it belongs to at least one
 \State Set $\rep[u]\gets$ undefined for all $u\in N^\pi$,  $\rep[r]\gets \bzero$, and $\M\gets\emptyset$
 \For{each layer $i \in \{1, \ldots, n\}$}
     \For{each arc $a=(u,u')\in A^\pi_i$}
-        \State $\crev{\mathit{cand}}\gets \rep[u]+\chi(a)$\label{line:dim:create_candidate}
+        \State $\texttt{cand}\gets \rep[u]+\chi(a)$\label{line:dim:create_candidate}
         \If{$\rep[u']$ is undefined} 
-            \State $\rep[u']\gets \crev{\mathit{cand}}$ \label{line:dim:set_candidate}
+            \State $\rep[u']\gets \texttt{cand}$ \label{line:dim:set_candidate}
         \Else
-            \State add $\crev{\mathit{cand}}-\rep[u']$ to $\M$ \label{line:dim:add_to_M}
+            \State add $\texttt{cand}-\rep[u']$ to $\M$ \label{line:dim:add_to_M}
         \EndIf
     \EndFor
 \EndFor
@@ -41,7 +41,7 @@ Then, we say that an arc $a=(u,u')$ is a tight arc if it belongs to at least one
 \end{algorithmic}
 \end{algorithm}
 
-Our DD-based dimension certificate algorithm, summarized in Algorithm \ref{alg:dd_dimension_audit}, uses the sub-diagram $B^\pi= (N^\pi, A^\pi)$ of $B$ induced by the tight arcs $A^\pi$ (i.e., $N^\pi =\{r\}\cup \{ u \in N: \ \exists a \in A^\pi \text{ s.t. $a\in \Ain(u)$ } \}$) (line \ref{line:dim:create_dd}). The algorithm traverses $B^\pi$ starting at the root $r$ and maintains, for each node $u\in N^\pi$, a representative vector $\rep[u]$ equal to the encoding $z(p_u)$ of a single tight prefix path from $r$ to $u$. It starts from $\rep[r]=\bzero$ and processes the tight arcs layer by layer, so that $\rep[u]$ is already available when the outgoing arcs of $u$ are examined. When a tight arc $a=(u,u')$ reaches $u'$ for the first time, the algorithm fixes $\rep[u']=\rep[u]+\chi(a)$, extending the prefix chosen for $u$ along $a$ (lines \ref{line:dim:create_candidate}--\ref{line:dim:set_candidate}); these first-visit arcs form a spanning tree of $B^\pi$ rooted at $r$. Every other tight arc into an already-represented node $u'$ yields an alternative tight prefix reaching $u'$, and the discrepancy $\crev{\mathit{cand}}-\rep[u']=(\rep[u]+\chi(a))-\rep[u']$ between the two encodings\crev{, where $\mathit{cand}$ is the candidate vector computed in line~\ref{line:dim:create_candidate},} is added to the \crev{set} $\M$ (lines \ref{line:dim:create_candidate} and \ref{line:dim:add_to_M}). As shown by Lemma \ref{lem:dd_dimension_invariant} and Theorem \ref{thm:dimension_certificate}, each such vector is a difference of two tight \rt\ path vectors, and these differences span their entire linear space; hence the algorithm returns $\operatorname{rank}(\M)$\crev{ (i.e., the dimension of $\operatorname{span}(\M)$)}, which equals the dimension of $F(\bpi)$. The proof uses the concatenation operation $\circ$ to augment a path: if $p' = (a_1,\ldots, a_k)$ is a partial path with $k$ arcs, then  $p = p' \circ a = (a_1,\ldots, a_k, a)$.
+Our DD-based dimension certificate algorithm, summarized in Algorithm \ref{alg:dd_dimension_audit}, uses the sub-diagram $B^\pi= (N^\pi, A^\pi)$ of $B$ induced by the tight arcs $A^\pi$ (i.e., $N^\pi =\{r\}\cup \{ u \in N: \ \exists a \in A^\pi \text{ s.t. $a\in \Ain(u)$ } \}$) (line \ref{line:dim:create_dd}). The algorithm traverses $B^\pi$ starting at the root $r$ and maintains, for each node $u\in N^\pi$, a representative vector $\rep[u]$ equal to the encoding $z(p_u)$ of a single tight prefix path from $r$ to $u$. It starts from $\rep[r]=\bzero$ and processes the tight arcs layer by layer, so that $\rep[u]$ is already available when the outgoing arcs of $u$ are examined. When a tight arc $a=(u,u')$ reaches $u'$ for the first time, the algorithm fixes $\rep[u']=\rep[u]+\chi(a)$, extending the prefix chosen for $u$ along $a$ (lines \ref{line:dim:create_candidate}--\ref{line:dim:set_candidate}); these first-visit arcs form a spanning tree of $B^\pi$ rooted at $r$. Every other tight arc into an already-represented node $u'$ yields an alternative tight prefix reaching $u'$, and the discrepancy $\texttt{cand}-\rep[u']=(\rep[u]+\chi(a))-\rep[u']$ between the two encodings\crev{, where $\texttt{cand}$ is the candidate vector computed in line~\ref{line:dim:create_candidate},} is added to the \crev{set} $\M$ (lines \ref{line:dim:create_candidate} and \ref{line:dim:add_to_M}). As shown by Lemma \ref{lem:dd_dimension_invariant} and Theorem \ref{thm:dimension_certificate}, each such vector is a difference of two tight \rt\ path vectors, and these differences span their entire linear space; hence the algorithm returns $\operatorname{rank}(\M)$\crev{ (i.e., the dimension of $\operatorname{span}(\M)$)}, which equals the dimension of $F(\bpi)$. The proof uses the concatenation operation $\circ$ to augment a path: if $p' = (a_1,\ldots, a_k)$ is a partial path with $k$ arcs, then  $p = p' \circ a = (a_1,\ldots, a_k, a)$.
 
 
 \begin{lemma}
@@ -105,20 +105,20 @@ The rest of the definitions and steps of the algorithm (e.g., $\ell_\pi(a)$) fol
 
 Algorithm \ref{alg:dd_dimension_audit} provides a global facet test for $\MP_G$ when applied to the hypergraph instance $ G = (V,E)$; however, it is impractical for large instances. We therefore use the certificate over local supports used for cut generation (see Section \ref{sec:dd_separation}), and the zero-lifting theory~\cite{del2017polyhedral}. The resulting test is conservative: if it succeeds, the cut is certified to be a global facet of $\MP_G$; if it fails, the global status is unknown.
 
-Del Pia and Khajavirad~\cite{del2017polyhedral} show that when a local support is an inducing section hypergraph, a zero-lifted local facet remains facet-defining for the larger multilinear polytope if and only if it is maximal for the larger hypergraph. Their Corollary~6 can be used as a conservative certificate even when the original support is not inducing by completing the support with the required intersection hyperedges, auditing the cut on this completed support, and then checking maximality.
+Del Pia and Khajavirad~\cite{del2017polyhedral} show that when a local support is an inducing section hypergraph, a zero-lifted local facet remains facet-defining for the larger multilinear polytope if and only if it is maximal for the larger hypergraph. Their Corollary~6 can be used as a conservative certificate even when the original support is not inducing by completing the support with the required intersection hyperedges, \crev{checking} the cut on this completed support, and then checking maximality.
 
 For a valid inequality $\bpi^\top \bz\le \pi_0$, consider $K=G(\bpi)$  to be its support hypergraph, in which its hyperedge set is $E_K=\{e\in E : \pi_e\ne 0\}$, and its vertex set is $V_K=
 \{v\in V : \pi_v\ne 0\}
 \cup
 \{v\in V : \exists e\in E \text{ with } v\in e,\ \pi_e\ne 0\}$.
-Let $G_K$ be the section hypergraph of the full instance $G=(V,E)$ induced by $V_K$, that is, $V_{G_K}=V_K$ and $E_{G_K}=\{e\in E : e\subseteq V_K\}$. Then, define the intersection completion hypergraph as $I_K=(V_K,E_{I_K})$ with hyperedge set  $E_{I_K}= E_{G_K}\cup\{e\cap V_K : e\in E,\ |e\cap V_K|\ge 2\}$, where duplicate hyperedges are removed and hyperedges in $E_{I_K}\setminus E_{G_K}$ correspond to auxiliary certificate hyperedges. To audit the cut on $I_K$, we zero-extend $\bpi$ by assigning a coefficient of zero to every auxiliary hyperedge in $E_{I_K}\setminus E_K$.
+Let $G_K$ be the section hypergraph of the full instance $G=(V,E)$ induced by $V_K$, that is, $V_{G_K}=V_K$ and $E_{G_K}=\{e\in E : e\subseteq V_K\}$. Then, define the intersection completion hypergraph as $I_K=(V_K,E_{I_K})$ with hyperedge set  $E_{I_K}= E_{G_K}\cup\{e\cap V_K : e\in E,\ |e\cap V_K|\ge 2\}$, where duplicate hyperedges are removed and hyperedges in $E_{I_K}\setminus E_{G_K}$ correspond to auxiliary certificate hyperedges. To \crev{check} the cut on $I_K$, we zero-extend $\bpi$ by assigning a coefficient of zero to every auxiliary hyperedge in $E_{I_K}\setminus E_K$.
 
-The remaining ingredient is the maximality check. Maximality is violated if there exists a decomposition obtained by multiplying the local inequality by a monomial involving variables outside the selected subhypergraph and then linearizing the resulting expressions. This test is performed first, before the remaining certificate checks, using the finite criterion of Del Pia and Khajavirad~\cite{del2017polyhedral}, based on their Proposition~7 and Lemma~2. If the maximality test fails, the candidate inequality is rejected as a facet of the full multilinear polytope; otherwise, the audit proceeds to the remaining certificate checks.
+The remaining ingredient is the maximality check. Maximality is violated if there exists a decomposition obtained by multiplying the local inequality by a monomial involving variables outside the selected subhypergraph and then linearizing the resulting expressions. This test is performed first, before the remaining certificate checks, using the finite criterion of Del Pia and Khajavirad~\cite{del2017polyhedral}, based on their Proposition~7 and Lemma~2. If the maximality test fails, the candidate inequality is rejected as a facet of the full multilinear polytope; otherwise, the \crev{check} proceeds to the remaining certificate checks.
 
 
 
 \begin{algorithm}[t]
-\caption{\textsc{GlobalFacetAuditViaIK}}
+\caption{\crev{\textsc{GlobalFacetCheckViaIK}}}
 \label{alg:ik_certificate_audit}
 \begin{algorithmic}[1]
 \Require Full hypergraph $G=(V,E)$, cut $\bpi^\top \bz\le \pi_0$
@@ -135,13 +135,13 @@ The remaining ingredient is the maximality check. Maximality is violated if ther
     \State Build the compact exact global DD $B_{G}$\label{line:ik:build-global}
     \State $d_G \gets \textsc{DD-DimensionCertificate}(B_G,\bpi^\top \bz\le \pi_0)$\label{line:ik:audit-global}
     \If{$d_G = |V| + |E| - 1$}\label{line:ik:rank-global}
-        \State \Return certified global facet by direct global audit
+        \State \Return certified global facet by direct global \crev{check}
     \Else
-        \State \Return certified global nonfacet by direct global audit
+        \State \Return certified global nonfacet by direct global \crev{check}
     \EndIf
 \EndIf
 \State \Return unknown global status
 \end{algorithmic}
 \end{algorithm}
 
-Algorithm~\ref{alg:ik_certificate_audit} presents the complete procedure. It first checks the maximality (line~\ref{line:ik:maximality}); if the inequality is non-maximal, it is classified as a global nonfacet for this audit. If maximality passes, the algorithm builds the DD $B_{I_K}$ and runs Algorithm~\ref{alg:dd_dimension_audit} on it (lines~\ref{line:ik:build-ik}--\ref{line:ik:audit-ik}). The rank test (line~\ref{line:ik:rank-ik}) checks the dimension of the cut's face; if it equals $|V_K|+|E_{I_K}|-1$, the cut is certified as a global facet by the $I_K$ certificate. If this local certificate fails, the algorithm attempts a direct global audit when the exact DD for the complete problem can be built. The final rank test (line~\ref{line:ik:rank-global})  certifies either global facetness or global nonfacetness. If the global DD is not computationally feasible, the global status remains unknown.
+Algorithm~\ref{alg:ik_certificate_audit} presents the complete procedure. It first checks the maximality (line~\ref{line:ik:maximality}); if the inequality is non-maximal, it is classified as a global nonfacet for this \crev{check}. If maximality passes, the algorithm builds the DD $B_{I_K}$ and runs Algorithm~\ref{alg:dd_dimension_audit} on it (lines~\ref{line:ik:build-ik}--\ref{line:ik:audit-ik}). The rank test (line~\ref{line:ik:rank-ik}) checks the dimension of the cut's face; if it equals $|V_K|+|E_{I_K}|-1$, the cut is certified as a global facet by the $I_K$ certificate. If this local certificate fails, the algorithm attempts a direct global \crev{check} when the exact DD for the complete problem can be built. The final rank test (line~\ref{line:ik:rank-global})  certifies either global facetness or global nonfacetness. If the global DD is not computationally feasible, the global status remains unknown.
