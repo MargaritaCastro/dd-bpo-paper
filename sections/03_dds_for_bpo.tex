@@ -14,7 +14,7 @@ has at most one outgoing arc with value $0$ and at most one with value $1$. Then
 
 \subsection{A compact DD encoding for BPO} \label{subsec:compact_DD_bpo}
 
-We now introduce our compact DD representation of BPO. This DD encoding is based on a dynamic programming (DP) model for BPO that considers only vertex variables as \crev{decision} variables, with hyperedge variables represented implicitly in the states. The DP model leverages that $z_e$ for $e \in E$ is completely defined by the assignment of its corresponding nodes since $z_e = \prod_{v \in e} z_v$.
+We now introduce our compact DD representation of BPO. This DD encoding is based on a dynamic programming (DP) model for BPO that considers only vertex variables as \crev{decision} variables, with hyperedge variables represented implicitly in the states. The DP model leverages that $z_e$ for $e \in E$ is completely defined by the assignment of its corresponding \crev{vertices} since $z_e = \prod_{v \in e} z_v$.
 
 We start by introducing some useful notation for the DP model. Consider a hypergraph $G=(V,E)$ that represents a BPO instance and a given vertex order $\sigma=(v_1,\ldots,v_n)$, where $n = |V|$. For $i\in \{0,\ldots,n\}$, let $U_0=\emptyset$ and $U_i=\{v_1,\ldots,v_i\}$ be the set of the first $i$ vertex decisions based on $\sigma$.  Then, we define the set of \textit{active hyperedges} with respect to $U_i$ as
 $\A_i=\{e\in E : e\cap U_i\neq\emptyset,\ e\nsubseteq U_i\}$, that is, the set of hyperedges that have some vertex in $U_i$, but not all of them. We say that a hyperedge $e\in E$ is \emph{compatible} with the current partial assignment over the vertices in $U_i$ if every assigned vertex of $e$ has value one\crev{, that is, if the partial assignment can still be completed to a solution with $z_e=1$}. 
@@ -32,8 +32,8 @@ $\Ll_i=\{e\in E : v_i\in e,\ e\subseteq U_i\}$ be the set of such hyperedges for
 
 
 Given this DP model, the DD is built in a top-down fashion from the root (i.e., initial state $s_0$) by applying the transition function at each layer
-and merging nodes with equal states. Exactness with respect to $\mathcal{S}_G$
-follows because the state keeps the needed information to determine which unfinished hyperedges can still attain value $1$ under future assignments, and therefore to recover every vector $(\bz_v,\bz_e)$. See Example \ref{exa:bpo-dd} for an illustrative example.
+and merging nodes with equal states. \crev{In this compact DD, a root-terminal path $p$ encodes a point $(\bz_v,\bz_e)$: the arc values of $p$ give $\bz_v$, and each $z_e$ is fixed by the arc of $p$ that assigns the last vertex of $e$ in $\sigma$.} Exactness with respect to $\mathcal{S}_G$
+follows because the state keeps the needed information to determine which \crev{active} hyperedges can still attain value $1$ under future assignments, and therefore to recover every vector $(\bz_v,\bz_e)$. See Example \ref{exa:bpo-dd} for an illustrative example.
 
 
 \begin{example}\label{exa:bpo-dd}
