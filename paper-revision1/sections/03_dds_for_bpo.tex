@@ -14,13 +14,24 @@ has at most one outgoing arc with value $0$ and at most one with value $1$. Then
 
 \subsection{A compact DD encoding for BPO} \label{subsec:compact_DD_bpo}
 
-We now introduce our compact DD representation of BPO. This DD encoding is based on a dynamic programming (DP) model for BPO that considers only vertex variables as state variables, with hyperedge variables represented implicitly in the states. The DP model leverages that $z_e$ for $e \in E$ is completely defined by the assignment of its corresponding nodes since $z_e = \prod_{v \in e} z_v$.
+We now introduce our compact DD representation of BPO. This DD encoding is based on a dynamic programming (DP) model for BPO that considers only vertex variables as \crev{decision} variables, with hyperedge variables represented implicitly in the states. The DP model leverages that $z_e$ for $e \in E$ is completely defined by the assignment of its corresponding nodes since $z_e = \prod_{v \in e} z_v$.
 
-We start by introducing some useful notation for the DP model. Consider a hypergraph $G=(V,E)$ that represents a BPO instance and a given vertex order $\sigma=(v_1,\ldots,v_n)$, where $n = |V|$. For $i\in \{0,\ldots,n\}$, let $U_0=\emptyset$ and $U_i=\{v_1,\ldots,v_i\}$, be the set of the first $i$ vertex decisions based on $\sigma$.  Then, we define the set of \textit{active hyperedges} with respect to $U_i$ as
-$\A_i=\{e\in E : e\cap U_i\neq\emptyset,\ e\nsubseteq U_i\}$, that is, the set of hyperedges that have some vertex in $U_i$, but not all of them. We say that a hyperedge $e\in E$ is \emph{compatible} with the current partial assignment over the vertices in $U_i$ if every assigned vertex of $e$ has value one. 
+We start by introducing some useful notation for the DP model. Consider a hypergraph $G=(V,E)$ that represents a BPO instance and a given vertex order $\sigma=(v_1,\ldots,v_n)$, where $n = |V|$. For $i\in \{0,\ldots,n\}$, let $U_0=\emptyset$ and $U_i=\{v_1,\ldots,v_i\}$ be the set of the first $i$ vertex decisions based on $\sigma$.  Then, we define the set of \textit{active hyperedges} with respect to $U_i$ as
+$\A_i=\{e\in E : e\cap U_i\neq\emptyset,\ e\nsubseteq U_i\}$, that is, the set of hyperedges that have some vertex in $U_i$, but not all of them. We say that a hyperedge $e\in E$ is \emph{compatible} with the current partial assignment over the vertices in $U_i$ if every assigned vertex of $e$ has value one\crev{, that is, if the partial assignment can still be completed to a solution with $z_e=1$}. 
 
-We define our DP model with $n$ stages (i.e., one per vertex) such that the state variable at stage $i \in \{1,\ldots,n\}$ corresponds to the vertex variable $z_{v_i}\in\{0,1\}$ following the $\sigma$ order. State $s_i$ at stage $i \in \{1,\ldots,n\}$ is a subset of active hyperedges $\A_i$ that are compatible with respect to the current partial assignment. Given $s_0=\emptyset$ as the initial state, the transition function $\phi_i(s_{i-1},z_{v_i})$ at stage $i \in \{1,\ldots,n\}$ is given by
+We define our DP model with $n$ stages (i.e., one per vertex) such that the \crev{decision at stage $i \in \{1,\ldots,n\}$ is the value of} the vertex variable $z_{v_i}\in\{0,1\}$ following the $\sigma$ order. \crev{The state $s_i$ after stage $i \in \{1,\ldots,n\}$ is the set of active hyperedges in $\A_i$ that are compatible with} the current partial assignment. Given $s_0=\emptyset$ as the initial state, the transition function $\phi_i(s_{i-1},z_{v_i})$ at stage $i \in \{1,\ldots,n\}$ is given by
 %
+\[
+\crev{\begin{aligned}
+\phi_i(s_{i-1},z_{v_i})={}&\{e\in\A_i : e\cap U_{i-1}=\emptyset,\ z_{v_i}=1\}\\
+&\cup\ \{e\in s_{i-1}\cap\A_i : v_i\notin e \text{ or } z_{v_i}=1\}.
+\end{aligned}}
+\]
+\crev{The first set contains the hyperedges that become active at stage $i$. Each of them contains $v_i$, so it is compatible exactly when $z_{v_i}=1$. The second set contains the hyperedges of $s_{i-1}$ that remain active and are still compatible after assigning $v_i$. Intuitively, the state keeps track of the hyperedges whose variable $z_e$ can still take the value one. The remaining case is a hyperedge whose last vertex in $\sigma$ is $v_i$. Let
+$\Ll_i=\{e\in E : v_i\in e,\ e\subseteq U_i\}$ be the set of such hyperedges for every $i \in \{1,\ldots,n\}$. Since $|e|\ge 2$, every $e\in\Ll_i$ belongs to $\A_{i-1}$. These hyperedges leave the state at stage $i$, and the arc that assigns $z_{v_i}$ fixes their value: $z_e=1$ if and only if $e\in s_{i-1}$ and $z_{v_i}=1$.}
+
+% >>> OLD VERSION (R2.8(c)-(e)), kept in red only for comparison. Delete this block before submission.
+{\color{red}\noindent\textbf{[Old version:]}
 \[
 \phi_i(s_{i-1},z_{v_i})=
 \left\{
@@ -31,14 +42,16 @@ e\in\A_i :
 \right\}.
 \]
 The first condition considers the previously active hyperedges and potentially newly active hyperedges at stage $i$, while the second condition updates compatibility after assigning $v_i$. Intuitively, this encoding keeps track of the $\bz_e$ variables that can take the value one in each state (i.e., a compatible hyperedge). Formally, let
-$\Ll_i=\{e\in E : v_i\in e,\ e\subseteq U_i\}$ be the hyperedges whose last vertex in  $\sigma$ is $v_i$ for every $i \in \{1,\ldots,n\}$. For every arc that assigns $z_{v_i}$, a hyperedge $e \in \Ll_i$ has its value assigned: $z_e = 1$ if it is compatible before assigning $v_i$ and $z_{v_i}=1$; and $z_e = 0$ otherwise.
+$\Ll_i=\{e\in E : v_i\in e,\ e\subseteq U_i\}$ be the hyperedges whose last vertex in  $\sigma$ is $v_i$ for every $i \in \{1,\ldots,n\}$. For every arc that assigns $z_{v_i}$, a hyperedge $e \in \Ll_i$ has its value assigned: $z_e = 1$ if it is compatible before assigning $v_i$ and $z_{v_i}=1$; and $z_e = 0$ otherwise.}
+% <<< END OLD VERSION
 
 Given this DP model, the DD is built in a top-down fashion from the root (i.e., initial state $s_0$) by applying the transition function at each layer
 and merging nodes with equal states. Exactness with respect to $\mathcal{S}_G$
 follows because the state keeps the needed information to determine which unfinished hyperedges can still attain value $1$ under future assignments, and therefore to recover every vector $(\bz_v,\bz_e)$. See Example \ref{exa:bpo-dd} for an illustrative example.
 
 \begin{example}\label{exa:bpo-dd}
-Consider a BPO instance with vertices $\{v_1, v_2, v_3\}$ and hyperedges $e_1=\{v_1, v_2\}$ and $ e_2=\{v_2, v_3\}$ and its associated compact DD as depicted in Figure \ref{fig:example-dd}. Nodes depict the states, solid black arcs are $1$-arcs (i.e., $z_{v_i}=1$) and dashed gray arcs are $0$-arcs (i.e., $z_{v_i}=0$). Given order $\sigma=(v_1,v_2,v_3)$, we have $U_1 = \{v_1\}$, $U_2 = \{v_1, v_2\}$, $U_3 = \{v_1, v_2, v_3\}$ and active hyperedge sets $\A_1 = \{e_1\}$, $\A_2 = \{e_2\}$, and $\A_3 = \emptyset$. Note that the states of the DD indeed encode the set of hyperedges $e\in E$ that could have $z_e = 1$ but have not yet been assigned. For instance, after assigning $z_{v_1}$, we have a state where either $e_1$ still has options of being selected (i.e., when $z_{v_1} =1$) or not (i.e.,  when $z_{v_1} = 0$).
+% >>> ORIGINAL EXAMPLE 1, kept in red only for comparison.
+\textcolor{red}{\textbf{[Original version]} Consider a BPO instance with vertices $\{v_1, v_2, v_3\}$ and hyperedges $e_1=\{v_1, v_2\}$ and $ e_2=\{v_2, v_3\}$ and its associated compact DD as depicted in Figure \ref{fig:example-dd}. Nodes depict the states, solid black arcs are $1$-arcs (i.e., $z_{v_i}=1$) and dashed gray arcs are $0$-arcs (i.e., $z_{v_i}=0$). Given order $\sigma=(v_1,v_2,v_3)$, we have $U_1 = \{v_1\}$, $U_2 = \{v_1, v_2\}$, $U_3 = \{v_1, v_2, v_3\}$ and active hyperedge sets $\A_1 = \{e_1\}$, $\A_2 = \{e_2\}$, and $\A_3 = \emptyset$. Note that the states of the DD indeed encode the set of hyperedges $e\in E$ that could have $z_e = 1$ but have not yet been assigned. For instance, after assigning $z_{v_1}$, we have a state where either $e_1$ still has options of being selected (i.e., when $z_{v_1} =1$) or not (i.e.,  when $z_{v_1} = 0$).}
 \end{example}
 
 \begin{figure}
@@ -46,9 +59,57 @@ Consider a BPO instance with vertices $\{v_1, v_2, v_3\}$ and hyperedges $e_1=\{
     \input{Figures/examples/bpo-hypergraph.tex}
     \hspace{5em}
 	\input{Figures/examples/bpo-dd.tex}
-	\caption{BPO instance as a hypergraph (left) and its associated DD encoding (right).}
+	\caption{{\color{red}[Original version]} BPO instance as a hypergraph (left) and its associated DD encoding (right).}
 	\label{fig:example-dd}
 \end{figure}
+
+% >>> CANDIDATE REPLACEMENTS FOR EXAMPLE 1 (R2.7). Keep one and delete the others and the original.
+
+\begin{example}\label{exa:bpo-dd-opt1}
+\crev{\textbf{[Option 1: 5 vertices, 3 overlapping hyperedges]} Consider a BPO instance with vertices $\{v_1,\ldots,v_5\}$ and hyperedges $e_1=\{v_1,v_2,v_4\}$, $e_2=\{v_2,v_3,v_5\}$, and $e_3=\{v_1,v_2,v_3,v_5\}$, and its associated compact DD as depicted in Figure \ref{fig:example-dd-opt1}. Nodes depict the states, solid black arcs are $1$-arcs (i.e., $z_{v_i}=1$) and dashed gray arcs are $0$-arcs (i.e., $z_{v_i}=0$). Given order $\sigma=(v_1,\ldots,v_5)$, the active hyperedge sets are $\A_1=\{e_1,e_3\}$, $\A_2=\A_3=\{e_1,e_2,e_3\}$, $\A_4=\{e_2,e_3\}$, and $\A_5=\emptyset$. The hyperedges that leave the state are $\Ll_4=\{e_1\}$ and $\Ll_5=\{e_2,e_3\}$, while $\Ll_i=\emptyset$ for $i\in\{1,2,3\}$. The states encode the hyperedges $e\in E$ that could still have $z_e=1$ but have not yet been assigned. For instance, after $z_{v_1}=z_{v_2}=1$ the state is $\{e_1,e_2,e_3\}$, and if then $z_{v_3}=0$ the state becomes $\{e_1\}$, since $e_2$ and $e_3$ contain $v_3$ and are no longer compatible.}
+
+\crev{Each root-terminal path encodes a point $(\bz_v,\bz_e)$. The path with $\bz_v=(1,1,1,1,1)$ visits the states $\emptyset$, $\{e_1,e_3\}$, $\{e_1,e_2,e_3\}$, $\{e_1,e_2,e_3\}$, $\{e_2,e_3\}$, and $\emptyset$. Its fourth arc fixes $z_{e_1}=1$ and its last arc fixes $z_{e_2}=z_{e_3}=1$, so $\bz_e=(1,1,1)$. Similarly, the path with $\bz_v=(1,1,0,1,1)$ gives $\bz_e=(1,0,0)$, and the path with $\bz_v=(0,1,1,0,1)$ gives $\bz_e=(0,1,0)$.}
+\end{example}
+
+\begin{figure}
+	\centering
+    \input{Figures/examples/bpo-hypergraph-opt1.tex}
+    \hspace{2em}
+	\resizebox{0.55\linewidth}{!}{\input{Figures/examples/bpo-dd-opt1.tex}}
+	\caption{\crev{Option 1: BPO instance as a hypergraph (left) and its associated DD encoding (right).}}
+	\label{fig:example-dd-opt1}
+\end{figure}
+
+\begin{example}\label{exa:bpo-dd-opt2}
+\crev{\textbf{[Option 2: a flower with 6 vertices]} Consider a BPO instance with vertices $\{v_1,\ldots,v_6\}$ and hyperedges $e_0=\{v_1,v_2,v_3,v_4\}$, $e_1=\{v_1,v_2,v_5\}$, and $e_2=\{v_3,v_4,v_6\}$, that is, a flower with center $e_0$ and petals $e_1$ and $e_2$, and its associated compact DD as depicted in Figure \ref{fig:example-dd-opt2}. Nodes depict the states, solid black arcs are $1$-arcs (i.e., $z_{v_i}=1$) and dashed gray arcs are $0$-arcs (i.e., $z_{v_i}=0$). Given order $\sigma=(v_1,\ldots,v_6)$, the active hyperedge sets are $\A_1=\A_2=\{e_0,e_1\}$, $\A_3=\{e_0,e_1,e_2\}$, $\A_4=\{e_1,e_2\}$, $\A_5=\{e_2\}$, and $\A_6=\emptyset$. The hyperedges that leave the state are $\Ll_4=\{e_0\}$, $\Ll_5=\{e_1\}$, and $\Ll_6=\{e_2\}$. The states encode the hyperedges $e\in E$ that could still have $z_e=1$ but have not yet been assigned. For instance, after $z_{v_1}=z_{v_2}=z_{v_3}=1$ the state is $\{e_0,e_1,e_2\}$, and if instead $z_{v_3}=0$ the state is $\{e_1\}$, since $e_0$ and $e_2$ contain $v_3$ and are not compatible.}
+
+\crev{Each root-terminal path encodes a point $(\bz_v,\bz_e)$ with $\bz_e=(z_{e_0},z_{e_1},z_{e_2})$. The path with $\bz_v=(1,1,1,1,1,1)$ fixes $z_{e_0}=1$ on its fourth arc, $z_{e_1}=1$ on its fifth arc, and $z_{e_2}=1$ on its last arc, so $\bz_e=(1,1,1)$. Similarly, the path with $\bz_v=(1,1,0,1,1,1)$ gives $\bz_e=(0,1,0)$, and the path with $\bz_v=(0,1,1,1,0,1)$ gives $\bz_e=(0,0,1)$.}
+\end{example}
+
+\begin{figure}
+	\centering
+    \input{Figures/examples/bpo-hypergraph-opt2.tex}
+    \hspace{2em}
+	\resizebox{0.55\linewidth}{!}{\input{Figures/examples/bpo-dd-opt2.tex}}
+	\caption{\crev{Option 2: BPO instance as a hypergraph (left) and its associated DD encoding (right).}}
+	\label{fig:example-dd-opt2}
+\end{figure}
+
+\begin{example}\label{exa:bpo-dd-opt3}
+\crev{\textbf{[Option 3: a 3-cycle with a central hyperedge, 6 vertices]} Consider a BPO instance with vertices $\{v_1,\ldots,v_6\}$ and hyperedges $e_1=\{v_1,v_2,v_3\}$, $e_2=\{v_3,v_4,v_5\}$, $e_3=\{v_1,v_5,v_6\}$, and $e_4=\{v_1,v_3,v_5\}$, and its associated compact DD as depicted in Figure \ref{fig:example-dd-opt3}. Nodes depict the states, solid black arcs are $1$-arcs (i.e., $z_{v_i}=1$) and dashed gray arcs are $0$-arcs (i.e., $z_{v_i}=0$). Given order $\sigma=(v_1,\ldots,v_6)$, the active hyperedge sets are $\A_1=\A_2=\{e_1,e_3,e_4\}$, $\A_3=\A_4=\{e_2,e_3,e_4\}$, $\A_5=\{e_3\}$, and $\A_6=\emptyset$. The hyperedges that leave the state are $\Ll_3=\{e_1\}$, $\Ll_5=\{e_2,e_4\}$, and $\Ll_6=\{e_3\}$. The states encode the hyperedges $e\in E$ that could still have $z_e=1$ but have not yet been assigned. For instance, after $z_{v_1}=1$ the state is $\{e_1,e_3,e_4\}$, and if then $z_{v_2}=0$ the state becomes $\{e_3,e_4\}$, since $e_1$ contains $v_2$ and is no longer compatible.}
+
+\crev{Each root-terminal path encodes a point $(\bz_v,\bz_e)$. The path with $\bz_v=(1,1,1,1,1,1)$ fixes $z_{e_1}=1$ on its third arc, $z_{e_2}=z_{e_4}=1$ on its fifth arc, and $z_{e_3}=1$ on its last arc, so $\bz_e=(1,1,1,1)$. Similarly, the path with $\bz_v=(1,0,1,1,1,1)$ gives $\bz_e=(0,1,1,1)$, and the path with $\bz_v=(1,1,1,0,1,0)$ gives $\bz_e=(1,0,0,1)$.}
+\end{example}
+
+\begin{figure}
+	\centering
+    \input{Figures/examples/bpo-hypergraph-opt3.tex}
+    \hspace{2em}
+	\resizebox{0.55\linewidth}{!}{\input{Figures/examples/bpo-dd-opt3.tex}}
+	\caption{\crev{Option 3: BPO instance as a hypergraph (left) and its associated DD encoding (right).}}
+	\label{fig:example-dd-opt3}
+\end{figure}
+% <<< END CANDIDATES
 
 
 \subsection{An extended formulation induced by the compact DD}
