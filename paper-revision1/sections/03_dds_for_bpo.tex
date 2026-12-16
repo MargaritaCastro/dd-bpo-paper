@@ -71,7 +71,8 @@ $
 and 
 $\E_0(a)=\Ll_i\setminus\E_1(a)
 $
-as the sets of hyperedges assigned value 1 and 0 on arc $a$, respectively. Lastly, for each $e\in E$, $\arcset{e}{1}=\{a\in A:e\in\E_1(a)\}$ and $\arcset{e}{0}=\{a\in A:e\in\E_0(a)\}$ are the \crev{sets of arcs that fix $z_e$} to 1 and 0, respectively. \crev{In Figure~\ref{fig:example-dd}, since $\Ll_4=\{e_1\}$, $\arcset{e_1}{1}$ contains the two $1$-arcs leaving the nodes of $N_4$ with states $\{e_1\}$ and $\{e_1,e_2,e_3\}$, and $\arcset{e_1}{0}$ contains the other six arcs leaving $N_4$. Note that an arc can fix several variables: the $1$-arc leaving the node of $N_5$ with state $\{e_2,e_3\}$ belongs to $\arcset{v_5}{1}$, $\arcset{e_2}{1}$, and $\arcset{e_3}{1}$.}
+as the sets of hyperedges assigned value 1 and 0 on arc $a$, respectively. Lastly, for each $e\in E$, $\arcset{e}{1}=\{a\in A:e\in\E_1(a)\}$ and $\arcset{e}{0}=\{a\in A:e\in\E_0(a)\}$ are the \crev{sets of arcs that fix $z_e$} to 1 and 0, respectively. \crev{In Figure~\ref{fig:example-dd}, since $\Ll_4=\{e_1\}$, $\arcset{e_1}{1}$ contains the two $1$-arcs leaving the nodes of $N_4$ with states $\{e_1\}$ and $\{e_1,e_2,e_3\}$, and $\arcset{e_1}{0}$ contains the other six arcs leaving $N_4$. %Note that an arc can fix several variables: the $1$-arc leaving the node of $N_5$ with state $\{e_2,e_3\}$ belongs to $\arcset{v_5}{1}$, $\arcset{e_2}{1}$, and $\arcset{e_3}{1}$.
+}
 
 To create the extended formulation for BPO based on the DD $B=(N,A)$, consider $y_a\geq0$ a continuous flow variable associated with arc $a\in A$. Then, the network flow model associated with $B$ is:
 %
