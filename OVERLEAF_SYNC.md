@@ -59,6 +59,35 @@ Reglas:
 - `git subtree` necesita un árbol de trabajo limpio. Haz commit o `stash` de tus cambios antes.
 - Los cambios fuera de las carpetas de Overleaf (por ejemplo, este archivo) solo van a GitHub; con `git push origin main` es suficiente.
 
+### ⚠️ Si Overleaf rechaza el push (`! [rejected] ... (fetch first)`)
+
+Significa que Overleaf tiene cambios que no están en tu repo local (alguien editó en el navegador después de tu último pull). **Cuidado:** el push fallido ya dejó registrado con `--rejoin` que tu versión local estaba "sincronizada", así que el `subtree pull` siguiente puede **revertir tus cambios locales** a la versión de Overleaf sin mostrar ningún conflicto.
+
+Pasos seguros:
+
+```bash
+# 1. Anota el commit actual: aquí está tu trabajo a salvo
+git log -1 --format=%h          # p. ej. f3d755a
+
+# 2. Trae los cambios de Overleaf
+git subtree pull --prefix=paper-revision1 overleaf main --squash -m "Sync paper from Overleaf"
+
+# 3. Revisa qué cambió el pull. Si aparecen tus propios archivos revertidos, sigue al paso 4
+git diff HEAD~1 --stat
+
+# 4. (Solo si revirtió tu trabajo) recupera la carpeta desde el commit del paso 1
+git restore --source=<commit-del-paso-1> --worktree -- paper-revision1
+git status                       # borra a mano los archivos que el pull haya resucitado
+#    y vuelve a aplicar a mano lo que sí era nuevo en Overleaf
+git add -A && git commit -m "Restore local edits after Overleaf sync"
+
+# 5. Ahora sí
+git subtree push --prefix=paper-revision1 --rejoin --squash overleaf main
+git push origin main
+```
+
+Lo mismo aplica a `response-letter` con el remoto `overleaf-response`. Para evitarlo: haz siempre el pull de Overleaf (paso 1 del flujo diario) **antes** de empezar a editar localmente, y no edites en Overleaf mientras tengas cambios locales sin subir.
+
 ## Configuración en un computador nuevo
 
 ```bash
