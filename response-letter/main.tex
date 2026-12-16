@@ -154,7 +154,7 @@ TODO
 }
 
 \cresponse{
-TODO
+Thank you. The new version uses ``2-link'' throughout the paper (abstract and Sections~1, 2.1, 6 and~8.1).
 }
 
 \ccomment{
@@ -170,7 +170,7 @@ TODO
 }
 
 \cresponse{
-TODO
+We agree. The proof of Proposition~1 now reads ``order the (remaining) vertices of $e_0\setminus\bigcup_{j=1}^m e_j$ arbitrarily''.
 }
 
 \ccomment{
@@ -178,7 +178,7 @@ TODO
 }
 
 \cresponse{
-TODO
+Corrected. The sentence now reads ``We now show that the converse also fails''.
 }
 
 \ccomment{
@@ -220,7 +220,7 @@ TODO
 }
 
 \cresponse{
-TODO
+We now typeset the variable as $\mathit{cand}$ in Algorithm~3 and in the text, and the text states that it is the candidate vector computed in line~5 of the algorithm.
 }
 
 \ccomment{
@@ -228,7 +228,7 @@ TODO
 }
 
 \cresponse{
-TODO
+The reviewer is right. Section~7.1 and the proof of Lemma~2 now refer to $\mathcal{M}$ as a set of vectors, and the text states that $\operatorname{rank}(\mathcal{M})$ is the dimension of $\operatorname{span}(\mathcal{M})$.
 }
 
 \ccomment{
@@ -640,7 +640,7 @@ TODO
 }
 
 \cresponse{
-TODO
+We agree and have removed this sentence from Section~3.1.
 }
 
 \ccomment{
@@ -701,7 +701,22 @@ TODO
 }
 
 \cresponse{
-TODO
+We thank the reviewer for these comments and address them in order.
+\begin{itemize}
+\item (Abstract, cost of the certificate.) \todomc{TODO (Phase 2).}
+\item (p.~2, l.~39--41.) \todomc{TODO (Phase 2).}
+\item (p.~2, l.~48--49.) \todomc{TODO (Phase 2).}
+\item (p.~3, l.~33--40.) \todomc{TODO: revise after the new experiments (see our response to Comment R2.4).}
+\item (p.~8, l.~46--47.) We agree. The sentence now says that valid antichains characterize the number of nodes in each layer, and hence the DD width.
+\item (Layer indexing.) We corrected the indexing in Section~4.1. The sets $\mathcal R_i$, the valid antichains and Lemma~1 now refer to the assignment of $U_i$, whose nodes form layer $N_{i+1}$, which matches the proof of Theorem~1.
+\item (p.~11, l.~41--42.) The proof of Proposition~1 now names the two states, $\emptyset$ and $\{\rho_i(e_0)\}$.
+\item (p.~12, l.~5--7.) \todomc{TODO (Phase 4).}
+\item (p.~14, Proposition~3.) \todomc{TODO (Phase 2).}
+\item (p.~16, l.~40--42.) Done. Section~6 now uses the line graph (intersection graph) of $G$.
+\item (Algorithm~3, ``Exact DD''.) Section~3 now states that all DDs in the paper are exact unless stated otherwise, as opposed to relaxed DDs, and we removed the qualifier from Algorithm~3.
+\item (p.~21, l.~4--15.) \todomc{TODO (Phase 4).}
+\item (``Facet audit''.) On p.~4, the text now refers to the dimension of the face that the cut induces. \todomc{TODO: decide whether to rename ``facet audit''.}
+\end{itemize}
 }
 
 %-----------------------------------------------------------------
@@ -738,7 +753,28 @@ TODO
 }
 
 \cresponse{
-TODO
+We thank the reviewer for the careful reading. We made all the corrections listed, as follows.
+\begin{itemize}
+\item (Abstract.) The sentence now reads ``are classically derived by hand, each for a fixed support pattern''.
+\item (p.~2, l.~22.) Done: $c_v\in\mathbb R$ and $c_e\in\mathbb R$.
+\item (p.~2, l.~34.) ``Such general cuts'' is now ``strong cuts beyond these templates''.
+\item (p.~3, l.~11--12.) We now cite Tjandraatmadja and van Hoeve (2019) for the target-cut procedure.
+\item (p.~4, l.~34.) We now typeset $\mathit{MP}$ as a single symbol throughout the paper. This typographical change is not highlighted.
+\item (p.~5, l.~38.) The first sentence of Section~3 now introduces the DD $B$ before $X_B$.
+\item (p.~8, l.~34--36.) The width is now defined over all layers $N_1,\ldots,N_{n+1}$.
+\item (p.~9, l.~23.) The definition of $\rho_i(e)$ now reads ``the vertices of $e$ that have already been assigned''.
+\item (p.~9, l.~39--45.) We rephrased the explanation after the definition of valid antichains.
+\item (p.~10, l.~26.) The sentence now reads ``we do not use valid antichains to compute the DD width in practice''.
+\item (p.~10, l.~34--35.) Done.
+\item (p.~10, l.~45--48.) The proof of Theorem~1 now uses $|V|$ only.
+\item (p.~11, l.~14--15.) The sentence now says that these inequalities are defined on exactly these structures, and ``also'' was removed.
+\item (p.~11, l.~18--19.) Section~2 now denotes the center by $e_0$ and the petals by $T=\{e_1,\ldots,e_m\}$, as in Section~4.
+\item (p.~11, l.~32--33, l.~41 and l.~46.) Done.
+\item (p.~11, l.~49.) We removed the sentence that introduced $|E|=L+1$. The proof now labels the hyperedges $e_0,\ldots,e_L$ directly along the cycle; we keep the index $L$ because the proof refers to $e_L$ and $e_{L-1}$.
+\item (p.~13, l.~41.) Section~4.3 no longer uses ``prefixes'' and refers to $U_i$ as defined in Section~3.1.
+\item (p.~15, l.~12.) The sentence now states that $B$ is exact for $\mathcal S_G$ by construction (Section~3.1) and therefore represents $\mathit{MP}_G$ (Section~3.2).
+\item (p.~15, l.~50.) Section~5 now states the correspondence: $\mathbf u$ is an extreme point of $(\mathit{MP}_G-\boldsymbol\omega)^\circ$ if and only if $\mathbf u^\top(\mathbf z-\boldsymbol\omega)\le 1$ defines a facet of $\mathit{MP}_G$.
+\end{itemize}
 }
 
 \end{document}
