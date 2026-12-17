@@ -14,52 +14,52 @@ We now analyze the width of the compact DD relying on the fact that active hyper
 
 In what follows, we use standard terminology for posets, chains, antichains, and ideals used in discrete mathematics~\cite{stanley2012enumerative}. A \emph{poset} is a set equipped with a reflexive, antisymmetric, and transitive order. In our case, we consider set inclusions and illustrate these concepts with the poset $(2^{\{1,2,3\}}, \subseteq)$ as a running example.  A \emph{chain} is a subset of a poset in which each pair of elements is comparable, for example, $\{\{1\},\{1,2\}, \{1,2,3\}\}$ is a chain since $\{1\}\subseteq \{1,2\}\subseteq \{1,2,3\} $. An \emph{antichain} is a set of pairwise incomparable elements (e.g., $\{\{1,2\},\{2,3\}\}$). An \emph{ideal} is a downward-closed subset of a poset: whenever it contains an element, it also contains all smaller elements. \crev{For example, $\{\emptyset, \{1\}, \{2\},\{1,2\}\}$ is an ideal of $(2^{\{1,2,3\}}, \subseteq)$, which is neither a chain (since $\{1\}$ and $\{2\}$ are incomparable) nor an antichain (since $\{1\}\subseteq \{1,2\}$).} %Thus, if an ideal contains $\{1,2,3\}$, it must also contain every subset in the poset contained in $\{1,2,3\}$.
 
-Now consider a DD with a vertex order $\sigma=(v_1,\ldots,v_n)$ and \crev{the nodes reached after assigning the vertices in $U_i$, which form layer $N_{i+1}$,} for some $i \in \{\crev{0},\ldots,\crev{n-1}\}$. For each active hyperedge $e\in\A_i$, we define its \emph{reduced active hyperedge} by $\rho_i(e)=e\cap U_i$, that is, \crev{the vertices of $e$ that have already been assigned}. Let $\R_i=\{\rho_i(e):e\in\A_i\} $ be the set of distinct reduced active hyperedges \crev{after assigning $U_i$}, partially ordered by inclusion. 
+Now consider a DD with a vertex order $\sigma=(v_1,\ldots,v_n)$ and \crev{the nodes reached after assigning the vertices in $U_i$, which form layer $N_{i+1}$,} for some $i \in \{\crev{0},\ldots,\crev{n-1}\}$. For each active hyperedge $e\in\A_i$, we define its \emph{reduced active hyperedge} by $\rh{e}{i}=e\cap U_i$, that is, \crev{the vertices of $e$ that have already been assigned}. Let $\rh{E}{i}=\{\rh{e}{i}:e\in\A_i\} $ be the set of distinct reduced active hyperedges \crev{after assigning $U_i$}, partially ordered by inclusion. 
 
-\crev{Recall that $e\in\A_i$ is compatible if all vertices in $\rho_i(e)$ have value one, and we say that $\rho_i(e)$ is compatible in that case. Thus, active hyperedges with the same reduced hyperedge are always compatible together, and a state is completely determined by its set of compatible reduced hyperedges.} If $R,R'\in\R_i$ are two reduced hyperedges such that  $R\subseteq R'$, then compatibility of $R'$ implies compatibility of $R$. Hence, the compatible reduced hyperedges in any reachable state form an ideal of the poset $(\R_i,\subseteq)$ \crev{(i.e., it contains only the subsets of a compatible reduced hyperedge that are themselves in $\R_i$). Note that such an ideal} is determined by its maximal elements, which form an antichain. \crev{However,} not every antichain encodes a reachable state because the union of the antichain may force additional reduced hyperedges to be compatible\crev{, which motivates the following definition.}
+\crev{Recall that $e\in\A_i$ is compatible if all vertices in $\rh{e}{i}$ have value one, and we say that $\rh{e}{i}$ is compatible in that case. Thus, active hyperedges with the same reduced hyperedge are always compatible together, and a state is completely determined by its set of compatible reduced hyperedges.} If $\rh{e}{i},\rh{e'}{i}\in\rh{E}{i}$ are two reduced hyperedges such that  $\rh{e}{i}\subseteq \rh{e'}{i}$, then compatibility of $\rh{e'}{i}$ implies compatibility of $\rh{e}{i}$. Hence, the compatible reduced hyperedges in any reachable state form an ideal of the poset $(\rh{E}{i},\subseteq)$ \crev{(i.e., it contains only the subsets of a compatible reduced hyperedge that are themselves in $\rh{E}{i}$). Note that such an ideal} is determined by its maximal elements, which form an antichain. \crev{However,} not every antichain encodes a reachable state because the union of the antichain may force additional reduced hyperedges to be compatible\crev{, which motivates the following definition.}
 
-Given an antichain $\C$ of $(\R_i, \subseteq)$, we define
-$ X(\C)=\bigcup_{R\in\C}R $ as the union of all reduced hyperedges in $\C$.
+Given an antichain $\C$ of $(\rh{E}{i}, \subseteq)$, we define
+$ X(\C)=\bigcup_{\rh{e}{i}\in\C}\rh{e}{i} $ as the union of all reduced hyperedges in $\C$.
 We call $\C$ a \emph{valid antichain} \crev{for $U_i$} if
 \[
-\forall R\in\R_i,\ R\subseteq X(\C)
+\forall \rh{e}{i}\in\rh{E}{i},\ \rh{e}{i}\subseteq X(\C)
 \quad\Longrightarrow\quad
-\exists M\in\C\text{ such that }R\subseteq M.
+\exists \rh{e'}{i}\in\C\text{ such that }\rh{e}{i}\subseteq \rh{e'}{i}.
 \]
 In other words, \crev{$\C$ is valid if, after setting all vertices in $X(\C)$ to one, every reduced hyperedge that becomes compatible is contained in some member of $\C$}. Example~\ref{exa:valid-antichains} illustrates these concepts, while Lemma \ref{lem:valid_antichains} uses these definitions and observations to characterize the reachable states at layer $N_{\crev{i+1}}$ by valid antichains.
 
 
 \begin{example}\label{exa:valid-antichains}
-\crev{Consider the instance of Example~\ref{exa:bpo-dd} with order $\sigma=(v_1,\ldots,v_5)$. After assigning $U_3=\{v_1,v_2,v_3\}$, the three hyperedges are active and their reduced hyperedges are $\rho_3(e_1)=\{v_1,v_2\}$, $\rho_3(e_2)=\{v_2,v_3\}$, and $\rho_3(e_3)=\{v_1,v_2,v_3\}$. The poset $(\R_3,\subseteq)$ has five antichains: $\emptyset$, $\{\{v_1,v_2\}\}$, $\{\{v_2,v_3\}\}$, $\{\{v_1,v_2,v_3\}\}$, and $\{\{v_1,v_2\},\{v_2,v_3\}\}$. The last one is not valid because its union $\{v_1,v_2,v_3\}$ is a reduced hyperedge that is not contained in any of its members. Equivalently, the state $\{e_1,e_2\}$ is not reachable: $e_1$ and $e_2$ are both compatible only if $z_{v_1}=z_{v_2}=z_{v_3}=1$, which makes $e_3$ compatible as well. The remaining four antichains are valid and correspond to the four nodes of layer $N_4$ in Figure~\ref{fig:example-dd}, with states $\emptyset$, $\{e_1\}$, $\{e_2\}$, and $\{e_1,e_2,e_3\}$, respectively.}
+\crev{Consider the instance of Example~\ref{exa:bpo-dd} with order $\sigma=(v_1,\ldots,v_5)$. After assigning $U_3=\{v_1,v_2,v_3\}$, the three hyperedges are active and their reduced hyperedges are $\rh{e_1}{3}=\{v_1,v_2\}$, $\rh{e_2}{3}=\{v_2,v_3\}$, and $\rh{e_3}{3}=\{v_1,v_2,v_3\}$. The poset $(\rh{E}{3},\subseteq)$ has five antichains: $\emptyset$, $\{\{v_1,v_2\}\}$, $\{\{v_2,v_3\}\}$, $\{\{v_1,v_2,v_3\}\}$, and $\{\{v_1,v_2\},\{v_2,v_3\}\}$. The last one is not valid because its union $\{v_1,v_2,v_3\}$ is a reduced hyperedge that is not contained in any of its members. Equivalently, the state $\{e_1,e_2\}$ is not reachable: $e_1$ and $e_2$ are both compatible only if $z_{v_1}=z_{v_2}=z_{v_3}=1$, which makes $e_3$ compatible as well. The remaining four antichains are valid and correspond to the four nodes of layer $N_4$ in Figure~\ref{fig:example-dd}, with states $\emptyset$, $\{e_1\}$, $\{e_2\}$, and $\{e_1,e_2,e_3\}$, respectively.}
 \end{example}
 
 
 \begin{lemma}
 \label{lem:valid_antichains}
-Consider a vertex order $\sigma$\crev{, the compact DD $B=(N,A)$, and $i\in\{0,\ldots,n-1\}$}. The reachable states after assigning \crev{the vertices in $U_i$ (i.e., the nodes in layer $N_{i+1}$)} are in bijection with the valid antichains of $(\R_i,\subseteq)$.
+Consider a vertex order $\sigma$\crev{, the compact DD $B=(N,A)$, and $i\in\{0,\ldots,n-1\}$}. The reachable states after assigning \crev{the vertices in $U_i$ (i.e., the nodes in layer $N_{i+1}$)} are in bijection with the valid antichains of $(\rh{E}{i},\subseteq)$.
 \end{lemma}
 
 \begin{proof}
-We first show that each reachable state in $N_{\crev{i+1}}$ corresponds to a valid antichain in $(\R_i,\subseteq)$. Let $s_i$ be a reachable state and define $I(s_i)=\{\rho_i(e):e\in s_i\}\subseteq\R_i$ as the set of reduced active hyperedges that are compatible in a reachable state $s_i$. Set $I(s_i)$ is downward closed because if $R'\in I(s_i)$ and $R\in\R_i$ satisfies $R\subseteq R'$, then all vertices of $R$ also have value one under the current assignment, so $R$ is compatible as well. Therefore $R\in I(s_i)$, and $I(s_i)$ is an ideal. Since every ideal is determined by its maximal elements, let us define
+We first show that each reachable state in $N_{\crev{i+1}}$ corresponds to a valid antichain in $(\rh{E}{i},\subseteq)$. Let $s_i$ be a reachable state and define $I(s_i)=\{\rh{e}{i}:e\in s_i\}\subseteq\rh{E}{i}$ as the set of reduced active hyperedges that are compatible in a reachable state $s_i$. Set $I(s_i)$ is downward closed because if $\rh{e'}{i}\in I(s_i)$ and $\rh{e}{i}\in\rh{E}{i}$ satisfies $\rh{e}{i}\subseteq \rh{e'}{i}$, then all vertices of $\rh{e}{i}$ also have value one under the current assignment, so $\rh{e}{i}$ is compatible as well. Therefore $\rh{e}{i}\in I(s_i)$, and $I(s_i)$ is an ideal. Since every ideal is determined by its maximal elements, let us define
 $
-\operatorname{Max}(I(s_i)) = \{R\in I(s_i): \nexists R'\in I(s_i)\text{ with }R\subsetneq R'\}
+\operatorname{Max}(I(s_i)) = \{\rh{e}{i}\in I(s_i): \nexists \rh{e'}{i}\in I(s_i)\text{ with }\rh{e}{i}\subsetneq \rh{e'}{i}\}
 $
 as the set of maximal elements, which in turn form an antichain. Note that \crev{the antichain $\operatorname{Max}(I(s_i))$ is} also valid: if
-$R\in\R_i$ satisfies $R\subseteq X(\operatorname{Max}(I(s_i)))$, then all
-vertices of $R$ have value one, so $R$ is compatible and hence belongs to $I(s_i)$. Because $I(s_i)$ is an ideal, $R$ is contained in some maximal element of $I(s_i)$.
+$\rh{e}{i}\in\rh{E}{i}$ satisfies $\rh{e}{i}\subseteq X(\operatorname{Max}(I(s_i)))$, then all
+vertices of $\rh{e}{i}$ have value one, so $\rh{e}{i}$ is compatible and hence belongs to $I(s_i)$. Because $I(s_i)$ is an ideal, $\rh{e}{i}$ is contained in some maximal element of $I(s_i)$.
 
-Now, we show the other direction by assuming that $\C$ is a valid antichain. Consider the assignment on $U_i$ that sets the vertices in $X(\C)$ to one and the remaining vertices of $U_i$ to zero. Under this assignment, a reduced active hyperedge $R\in\R_i$ is
-compatible if and only if $R\subseteq X(\C)$. By validity, every such $R$ is
+Now, we show the other direction by assuming that $\C$ is a valid antichain. Consider the assignment on $U_i$ that sets the vertices in $X(\C)$ to one and the remaining vertices of $U_i$ to zero. Under this assignment, a reduced active hyperedge $\rh{e}{i}\in\rh{E}{i}$ is
+compatible if and only if $\rh{e}{i}\subseteq X(\C)$. By validity, every such $\rh{e}{i}$ is
 contained in some member of $\C$. Hence, the induced state is
 $
 s_i(\C)=
 \{e\in\A_i :
-\rho_i(e)\subseteq M \text{ for some } M\in\C\}
+\rh{e}{i}\subseteq \rh{e'}{i} \text{ for some } \rh{e'}{i}\in\C\}
 $\crev{, and its set of compatible reduced hyperedges is
 $
-I(s_i(\C))=\{R\in\R_i : R\subseteq M \text{ for some } M\in\C\},
+I(s_i(\C))=\{\rh{e}{i}\in\rh{E}{i} : \rh{e}{i}\subseteq \rh{e'}{i} \text{ for some } \rh{e'}{i}\in\C\},
 $
-that is, the ideal of $(\R_i,\subseteq)$ generated by $\C$. Since the members of $\C$ are pairwise incomparable, $\operatorname{Max}(I(s_i(\C)))=\C$. Conversely, for any reachable state $s_i$, hyperedges with the same reduced hyperedge are compatible together, so $s_i=\{e\in\A_i:\rho_i(e)\in I(s_i)\}=s_i(\operatorname{Max}(I(s_i)))$. Therefore, the maps $s_i\mapsto\operatorname{Max}(I(s_i))$ and $\C\mapsto s_i(\C)$ are inverses of each other, which gives the claimed bijection.} \hfill$\square$
+that is, the ideal of $(\rh{E}{i},\subseteq)$ generated by $\C$. Since the members of $\C$ are pairwise incomparable, $\operatorname{Max}(I(s_i(\C)))=\C$. Conversely, for any reachable state $s_i$, hyperedges with the same reduced hyperedge are compatible together, so $s_i=\{e\in\A_i:\rh{e}{i}\in I(s_i)\}=s_i(\operatorname{Max}(I(s_i)))$. Therefore, the maps $s_i\mapsto\operatorname{Max}(I(s_i))$ and $\C\mapsto s_i(\C)$ are inverses of each other, which gives the claimed bijection.} \hfill$\square$
 \end{proof}
 
 Counting antichains in a general poset is \#P-complete~\cite{provanBall1983complexity},
@@ -68,7 +68,7 @@ however, a useful structural guide: good orders are those that make reduced acti
 hyperedges comparable, or even identical, as often as possible.
 
 We now use this notation to characterize a new family of hypergraphs that lead to polynomial-size DDs (see Theorem \ref{thm:vaw_polynomial_bdd}), and, in turn, BPO instances that can be solved in polynomial time with, for instance, the extended formulation \eqref{model:bpo-extended-dd}. To do so, let $\operatorname{VA}_i(\sigma)$ denote the set of valid antichains of
-$(\R_i,\subseteq)$ \crev{for $U_i$} under order $\sigma$. By Lemma~\ref{lem:valid_antichains}, the compact-DD width at layer $N_{i}$ is $ |\operatorname{VA}_{i-1}(\sigma)|$ \crev{for each $i\in\{1,\ldots,n\}$}. Therefore, the maximum width induced by $\sigma$ is $W(\sigma)\crev{:=}\max_{\crev{i\in\{0,\ldots,n-1\}}} |\operatorname{VA}_i(\sigma)|$, and the valid-antichain width of $G$ is $\operatorname{VAW}(G)\crev{:=}\min_{\sigma} W(\sigma)$.
+$(\rh{E}{i},\subseteq)$ \crev{for $U_i$} under order $\sigma$. By Lemma~\ref{lem:valid_antichains}, the compact-DD width at layer $N_{i}$ is $ |\operatorname{VA}_{i-1}(\sigma)|$ \crev{for each $i\in\{1,\ldots,n\}$}. Therefore, the maximum width induced by $\sigma$ is $W(\sigma)\crev{:=}\max_{\crev{i\in\{0,\ldots,n-1\}}} |\operatorname{VA}_i(\sigma)|$, and the valid-antichain width of $G$ is $\operatorname{VAW}(G)\crev{:=}\min_{\sigma} W(\sigma)$.
 
 \begin{theorem}
 \label{thm:vaw_polynomial_bdd}
@@ -92,7 +92,7 @@ making the node count polynomial. Note that if $q(|V|,|E|) = q \in \mathbb{R}^+$
 \subsection{Small exact DDs for literature structures}
 \label{subsec:small_bdds_literature}
 
-We now show that there exist well-known hypergraph structures with a bounded compact DD encoding. We use the previously introduced valid antichain characterization to find appropriate vertex orders that satisfy the conditions in Theorem \ref{thm:vaw_polynomial_bdd}. Specifically, we show that flowers and cycles have this property, as stated in Propositions \ref{prop:flower} and \ref{prop:cycle}, respectively. We focus on these two structures since flower~\cite{delPiaKhajavirad2018acyclic} and  $\beta$-cycle~\cite{delPiaDiGregorio2021chvatal,delPiaWalter2024simple} inequalities are \crev{defined on exactly these structures, which makes them natural supports for} our DD-based cutting plane approach. In what follows, a cycle hypergraph is one whose hyperedges can be ordered cyclically so that each hyperedge intersects only its two cyclic neighbors.
+We now show that there exist well-known hypergraph structures with a bounded compact DD encoding. We use the previously introduced valid antichain characterization to find appropriate vertex orders that satisfy the conditions in Theorem \ref{thm:vaw_polynomial_bdd}. Specifically, we show that flowers and cycles have this property, as stated in Propositions \ref{prop:flower} and \ref{prop:cycle}, respectively. We focus on these two structures since flower~\cite{delPiaKhajavirad2018acyclic} and  $\beta$-cycle~\cite{delPiaDiGregorio2021chvatal,delPiaWalter2024simple} inequalities are \crev{defined on exactly these structures, which makes them natural supports for} our DD-based cutting plane approach. In what follows, a cycle hypergraph is one whose hyperedges can be ordered cyclically so that each hyperedge intersects only its two cyclic neighbors. \crev{We also consider the following generalization. A \emph{thick cycle hypergraph} is obtained from a cycle hypergraph with hyperedges $c_0,\ldots,c_L$, which we call \emph{cores}, by replacing each core $c_h$ with a nonempty group $E_h$ of hyperedges of the form $c_h\cup P$, where the sets $P$ of a group are pairwise disjoint sets of new vertices, which we call the \emph{private} vertices of the hyperedge (at most one of these sets is empty). Thus, two hyperedges of the same group intersect exactly in their core, and two hyperedges of different groups intersect only if their cores are cyclic neighbors. A cycle hypergraph is a thick cycle hypergraph in which every group has a single hyperedge.}
 
 %The compact DD can nevertheless stay small on some of the same structures that support known BPO inequalities. The valid-antichain characterization makes this visible through appropriate vertex orders.
 
@@ -108,23 +108,45 @@ in $e_j\cap e_0$, in any order, and then the vertices in $e_j\setminus e_0$, aga
 $e_0\setminus \bigcup_{j=1}^m e_j$ arbitrarily. Because the petals are pairwise disjoint outside the center and their intersections with the center are pairwise disjoint, this order ensures that at any layer there is at most one active petal together with the center hyperedge $e_0$.
 
 Now consider a layer in which the active petal is $e_j$. \crev{While the vertices of $e_j\cap e_0$ are assigned}, every assigned vertex of $e_j$ is also an assigned vertex of the
-center, so $\rho_i(e_j)\subseteq \rho_i(e_0)$. Therefore, the set of valid antichains is
+center, so $\rh{e_j}{i}\subseteq \rh{e_0}{i}$. Therefore, the set of valid antichains is
 $\{
 \emptyset,\
-\{\rho_i(e_j)\},\
-\{\rho_i(e_0)\}\}
+\{\rh{e_j}{i}\},\
+\{\rh{e_0}{i}\}\}
 $, so there are at most three reachable states.
 
-Then, consider a layer where we assign vertices of $e_j\setminus e_0$. The reduced petal $\rho_i(e_j)$ contains assigned vertices outside the center. In general,
-$\rho_i(e_j)$ and $\rho_i(e_0)$ are then incomparable. Since no other petal is active, the set of valid antichains is
+Then, consider a layer where we assign vertices of $e_j\setminus e_0$. The reduced petal $\rh{e_j}{i}$ contains assigned vertices outside the center. In general,
+$\rh{e_j}{i}$ and $\rh{e_0}{i}$ are then incomparable. Since no other petal is active, the set of valid antichains is
 $\{\emptyset,\
-\{\rho_i(e_j)\},\
-\{\rho_i(e_0)\},\
-\{\rho_i(e_j),\rho_i(e_0)\} \}$. Thus, there are at most four states while a petal is active. Finally, after all petals
-\crev{are no longer active}, only the center hyperedge can remain active, giving at most two reachable states\crev{, namely $\emptyset$ and $\{\rho_i(e_0)\}$}. Therefore, every layer has at most four valid antichains. By Lemma~\ref{lem:valid_antichains}, the compact DD constructed from this order has width at most $4$, hence $\operatorname{VAW}(G)\le 4$. \hfill$\square$
+\{\rh{e_j}{i}\},\
+\{\rh{e_0}{i}\},\
+\{\rh{e_j}{i},\rh{e_0}{i}\} \}$. Thus, there are at most four states while a petal is active. Finally, after all petals
+\crev{are no longer active}, only the center hyperedge can remain active, giving at most two reachable states\crev{, namely $\emptyset$ and $\{\rh{e_0}{i}\}$}. Therefore, every layer has at most four valid antichains. By Lemma~\ref{lem:valid_antichains}, the compact DD constructed from this order has width at most $4$, hence $\operatorname{VAW}(G)\le 4$. \hfill$\square$
 \end{proof}
 
 \begin{proposition}\label{prop:cycle}
+\crev{Let $G=(V,E)$ be a thick cycle hypergraph. Then, $\operatorname{VAW}(G)\le 8$. Moreover, $\operatorname{VAW}(G)\le 6$ if every hyperedge has at most one private vertex and, in particular, if $G$ is a cycle hypergraph.}
+\end{proposition}
+
+\begin{proof}
+\crev{Label the cores $c_0,c_1,\ldots,c_L$ by walking around the cycle from an arbitrary core $c_0$, so that $c_1$ and $c_L$ are the two cyclic neighbors of $c_0$ and $c_{L-1}$ is adjacent to $c_L$. The vertex order $\sigma$ handles the groups one at a time. For $h=0,1,\ldots,L$, it first considers all not-yet-assigned vertices of the core $c_h$ and then the private vertices of the hyperedges in $E_h$, one hyperedge after the other. Ties are broken arbitrarily.}
+
+\crev{We now characterize the reduced hyperedges after assigning $U_i$, for any $i$. With a slight abuse of notation, let $\rh{c_h}{i}=c_h\cap U_i$. Since the private vertices of a hyperedge are assigned consecutively and only after its core is complete, at most one active hyperedge has some of its private vertices assigned. We denote it by $e^*$ when it exists, and note that it never exists if every hyperedge has at most one private vertex. Every other active hyperedge $e\in E_h$ satisfies $\rh{e}{i}=\rh{c_h}{i}$, while $\rh{e^*}{i}\supsetneq \rh{c_h}{i}=c_h$ if $e^*\in E_h$. Hence, each group contributes at most one reduced hyperedge other than $\rh{e^*}{i}$. We bound the number of valid antichains according to the group $E_h$ that $\sigma$ is handling.}
+
+\crev{If $h=0$, the only active hyperedges are those of $E_0$, $E_1$, and $E_L$, and $\rh{c_1}{i}\subseteq \rh{c_0}{i}$ and $\rh{c_L}{i}\subseteq \rh{c_0}{i}$ because every assigned vertex of $c_1$ or $c_L$ belongs to $c_0$. Thus, the possible valid antichains are $\emptyset$, $\{\rh{c_1}{i}\}$, $\{\rh{c_L}{i}\}$, $\{\rh{c_1}{i},\rh{c_L}{i}\}$, $\{\rh{c_0}{i}\}$, and $\{\rh{e^*}{i}\}$, that is, at most six, and at most five without $e^*$.}
+
+\crev{If $1\le h<L-1$, the hyperedges of $E_0,\ldots,E_{h-1}$ are no longer active, and the only active hyperedges are those of $E_h$, $E_{h+1}$, and $E_L$. The reduced hyperedge $\rh{c_L}{i}=c_0\cap c_L$ is disjoint from the other ones, which form a chain $\rh{c_{h+1}}{i}\subseteq \rh{c_h}{i}\subseteq \rh{e^*}{i}$ because the only assigned vertices of $c_{h+1}$ belong to $c_h$. A valid antichain contains at most one element of this chain and may or may not contain $\rh{c_L}{i}$, so there are at most $4\cdot 2=8$ valid antichains, and at most $3\cdot 2=6$ without $e^*$.}
+
+\crev{If $h=L-1$, the only active hyperedges are those of $E_{L-1}$ and $E_L$, with reduced hyperedges $\rh{c_L}{i}$ and the chain $\rh{c_{L-1}}{i}\subseteq \rh{e^*}{i}$. As before, there are at most $3\cdot 2=6$ valid antichains, and at most four without $e^*$. Lastly, if $h=L$, only the hyperedges of $E_L$ are active and their reduced hyperedges form the chain $\rh{c_L}{i}\subseteq \rh{e^*}{i}$, so there are at most three valid antichains.}
+
+\crev{Taken together, every layer has at most eight valid antichains, and at most six if no hyperedge has more than one private vertex. The result then follows from Lemma~\ref{lem:valid_antichains}.} \hfill$\square$
+\end{proof}
+
+\crev{Proposition~\ref{prop:cycle} covers hypergraphs that are outside the classes for which polynomial-size extended formulations are known, namely, $\beta$-acyclic hypergraphs and hypergraphs of bounded incidence treewidth~\cite{capelliDelPiaDiGregorio2024kc}. Indeed, a thick cycle hypergraph with at least four groups is not $\beta$-acyclic, since choosing one hyperedge per group yields a $\beta$-cycle. Moreover, if a core has $p$ vertices and its group has $q$ hyperedges, the incidence graph contains the complete bipartite graph $K_{p,q}$, so the incidence treewidth is at least $\min\{p,q\}$ and grows with the size of the cores and groups, while the valid-antichain width remains at most eight.}
+
+% OLD PROPOSITION 2 (kept in red for comparison; remove after review).
+{\color{red}
+\begin{proposition}\label{prop:cycle-old}
 Let $G=(V,E)$ be a \crev{cycle hypergraph}. Then, $\operatorname{VAW}(G)\le 6$.
 \end{proposition}
 
@@ -132,19 +154,20 @@ Let $G=(V,E)$ be a \crev{cycle hypergraph}. Then, $\operatorname{VAW}(G)\le 6$.
 First, we construct the vertex order in accordance with the cyclic nature of the hyperedges.  \crev{Label the hyperedges $e_0,e_1,\ldots,e_L$ by walking around the cycle from an arbitrary hyperedge $e_0$, so that $e_1$ and $e_L$ are the two cyclic neighbors of $e_0$ and $e_{L-1}$ is adjacent to $e_L$.} Then, the vertex order $\sigma$ is constructed as follows. First, consider all vertices of $e_0$ and then, for
 $h=1,\ldots,L-1$, assign all not-yet-assigned vertices of $e_h$. Finally, consider the remaining vertices of $e_L$. Ties inside each hyperedge can be broken arbitrarily.
 
-We now characterize the reachable states in each layer using valid antichains. When the vertices of $e_0$ are being assigned, the only possible active hyperedges are $e_0$ and its two neighbors, $e_L$ and $e_1$. Moreover, we have the active hyperedge relations $\rho_i(e_L)\subseteq \rho_i(e_0)$, and $\rho_i(e_1)\subseteq \rho_i(e_0)$, because every assigned vertex of $e_L$ or $e_1$ belongs to $e_0$ at this stage.  Then, the set of  possible valid antichains is $\{ 
-\emptyset,\ \{\rho_i(e_L)\},\  \{\rho_i(e_1)\},\ \{\rho_i(e_L),\rho_i(e_1)\},\ \{\rho_i(e_0)\} \}$. Thus, by Lemma \ref{lem:valid_antichains}, the maximum width in these first layers is at most $5$.
+We now characterize the reachable states in each layer using valid antichains. When the vertices of $e_0$ are being assigned, the only possible active hyperedges are $e_0$ and its two neighbors, $e_L$ and $e_1$. Moreover, we have the active hyperedge relations $\rh{e_L}{i}\subseteq \rh{e_0}{i}$, and $\rh{e_1}{i}\subseteq \rh{e_0}{i}$, because every assigned vertex of $e_L$ or $e_1$ belongs to $e_0$ at this stage.  Then, the set of  possible valid antichains is $\{ 
+\emptyset,\ \{\rh{e_L}{i}\},\  \{\rh{e_1}{i}\},\ \{\rh{e_L}{i},\rh{e_1}{i}\},\ \{\rh{e_0}{i}\} \}$. Thus, by Lemma \ref{lem:valid_antichains}, the maximum width in these first layers is at most $5$.
 
 Now consider a layer in which the order assigns the remaining vertices of $e_h$, with $1\le h<L-1$. At this point, only the unresolved neighbor $e_L$,
-the current hyperedge $e_h$, and the next hyperedge $e_{h+1}$ may be active. Thus, the only containment relation that can arise is $\rho_i(e_{h+1})\subseteq \rho_i(e_h)$ because the only assigned vertices of $e_{h+1}$ are those already assigned inside $e_h$. Therefore, the set of possible valid antichains is $\{\emptyset,\ \{\rho_i(e_L)\},\ \{\rho_i(e_{h+1})\},\ 
-\{\rho_i(e_L),\rho_i(e_{h+1})\},$ $\{\rho_i(e_h)\},\ \{\rho_i(e_L),\rho_i(e_h)\} \}$. Thus, by Lemma \ref{lem:valid_antichains}, there are at most six reachable states in such a layer.
+the current hyperedge $e_h$, and the next hyperedge $e_{h+1}$ may be active. Thus, the only containment relation that can arise is $\rh{e_{h+1}}{i}\subseteq \rh{e_h}{i}$ because the only assigned vertices of $e_{h+1}$ are those already assigned inside $e_h$. Therefore, the set of possible valid antichains is $\{\emptyset,\ \{\rh{e_L}{i}\},\ \{\rh{e_{h+1}}{i}\},\ 
+\{\rh{e_L}{i},\rh{e_{h+1}}{i}\},$ $\{\rh{e_h}{i}\},\ \{\rh{e_L}{i},\rh{e_h}{i}\} \}$. Thus, by Lemma \ref{lem:valid_antichains}, there are at most six reachable states in such a layer.
 
 Finally, if the current vertex corresponds to a hyperedge adjacent to $e_L$ (i.e., $e_{L-1}$), at most two reduced active hyperedges remain relevant, namely those of $e_{L-1}$
-and $e_L$. If they are incomparable, the set of possible valid antichains are $\{\emptyset,\ \{\rho_i(e_L)\},\ \{\rho_i(e_{L-1})\},\ \{\rho_i(e_L),\rho_i(e_{L-1})\} \} $, and if one contains the other there are fewer. Hence, in these final layers there are at most four reachable states.
+and $e_L$. If they are incomparable, the set of possible valid antichains are $\{\emptyset,\ \{\rh{e_L}{i}\},\ \{\rh{e_{L-1}}{i}\},\ \{\rh{e_L}{i},\rh{e_{L-1}}{i}\} \} $, and if one contains the other there are fewer. Hence, in these final layers there are at most four reachable states.
 
 Taken together, the three cases imply that every layer has at most six valid antichains. By Lemma~\ref{lem:valid_antichains}, the compact DD constructed from this order has width at most $6$, hence $\operatorname{VAW}(G)\le 6$.
 \hfill$\square$
 \end{proof}
+}
 
 Example \ref{exa:bounded-compact-dds} illustrates the vertex order $\sigma$ defined for each hypergraph structure and the corresponding compact DD of bounded width. Also, we note that while  Proposition \ref{prop:cycle} proves that cycle hypergraphs allow a compact DD encoding of bounded size, it remains open whether $\beta$-acyclic hypergraph classes admit polynomial-size compact DDs under suitable orders. This question is distinct from the known knowledge-compilation result that bounded incidence treewidth yields a polynomial-size \crev{DNNF} representation and polynomial-size extended formulations for BPO \cite{capelliDelPiaDiGregorio2024kc}. As shown in the following subsection, incidence-treewidth arguments do not directly carry over to our compact DD construction.
 
