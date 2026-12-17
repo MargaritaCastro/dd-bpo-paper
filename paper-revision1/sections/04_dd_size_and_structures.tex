@@ -10,7 +10,7 @@ While the compact DD encoding presented in Section~\ref{sec:dds_for_bpo} gives u
 \subsection{Valid antichains and compact DD width}
 \label{subsec:states_valid_antichains}
 
-We now analyze the width of the compact DD relying on the fact that active hyperedges do not behave independently. Indeed, if one hyperedge contains another, then the compatibility of the larger one forces compatibility of the other. Thus, the number of reachable states in a layer can be less than $O(2^{|E|})$ for many hypergraphs.
+We now analyze the width of the compact DD relying on the fact that active hyperedges do not behave independently. Indeed, if one hyperedge contains another, then the compatibility of the larger one forces compatibility of the other. Thus, the number of reachable states in a layer can be \crev{much smaller than $2^{|E|}$} for many hypergraphs.
 
 In what follows, we use standard terminology for posets, chains, antichains, and ideals used in discrete mathematics~\cite{stanley2012enumerative}. A \emph{poset} is a set equipped with a reflexive, antisymmetric, and transitive order. In our case, we consider set inclusions and illustrate these concepts with the poset $(2^{\{1,2,3\}}, \subseteq)$ as a running example.  A \emph{chain} is a subset of a poset in which each pair of elements is comparable, for example, $\{\{1\},\{1,2\}, \{1,2,3\}\}$ is a chain since $\{1\}\subseteq \{1,2\}\subseteq \{1,2,3\} $. An \emph{antichain} is a set of pairwise incomparable elements (e.g., $\{\{1,2\},\{2,3\}\}$). An \emph{ideal} is a downward-closed subset of a poset: whenever it contains an element, it also contains all smaller elements. \crev{For example, $\{\emptyset, \{1\}, \{2\},\{1,2\}\}$ is an ideal of $(2^{\{1,2,3\}}, \subseteq)$, which is neither a chain (since $\{1\}$ and $\{2\}$ are incomparable) nor an antichain (since $\{1\}\subseteq \{1,2\}$).} %Thus, if an ideal contains $\{1,2,3\}$, it must also contain every subset in the poset contained in $\{1,2,3\}$.
 
@@ -30,8 +30,7 @@ In other words, \crev{$\C$ is valid if, after setting all vertices in $X(\C)$ to
 
 
 \begin{example}\label{exa:valid-antichains}
-\crev{Consider the instance of Example~\ref{exa:bpo-dd} with order $\sigma=(v_1,\ldots,v_5)$. After assigning $U_3=\{v_1,v_2,v_3\}$, the three hyperedges are active and their reduced hyperedges are $\rho_3(e_1)=\{v_1,v_2\}$, $\rho_3(e_2)=\{v_2,v_3\}$, and $\rho_3(e_3)=\{v_1,v_2,v_3\}$. The poset $(\R_3,\subseteq)$ has five antichains: $\emptyset$, $\{\{v_1,v_2\}\}$, $\{\{v_2,v_3\}\}$, $\{\{v_1,v_2,v_3\}\}$, and $\{\{v_1,v_2\},\{v_2,v_3\}\}$. The last one is not valid because its union $\{v_1,v_2,v_3\}$ is a reduced hyperedge that is not contained in any of its members. Equivalently, the state $\{e_1,e_2\}$ is not reachable: $e_1$ and $e_2$ are both compatible only if $z_{v_1}=z_{v_2}=z_{v_3}=1$, which makes $e_3$ compatible as well. %As formalized in Lemma~\ref{lem:valid_antichains}, the four valid antichains correspond to the four nodes of layer $N_4$ in Figure~\ref{fig:example-dd}, with states $\emptyset$, $\{e_1\}$, $\{e_2\}$, and $\{e_1,e_2,e_3\}$, respectively. The ideal of the last state is $\R_3$ itself, which contains no other subset of $\{v_1,v_2,v_3\}$. In the neighboring layers, the reduced hyperedges form a chain. After assigning $U_2$, we have $\R_2=\{\{v_2\},\{v_1,v_2\}\}$ with $\rho_2(e_1)=\rho_2(e_3)=\{v_1,v_2\}$, so $e_1$ and $e_3$ are always compatible together. After assigning $U_4$, we have $\R_4=\{\{v_2,v_3\},\{v_1,v_2,v_3\}\}$. Each of these posets has three valid antichains (the empty one and two singletons), which match the three nodes of layers $N_3$ and $N_5$.
-}
+\crev{Consider the instance of Example~\ref{exa:bpo-dd} with order $\sigma=(v_1,\ldots,v_5)$. After assigning $U_3=\{v_1,v_2,v_3\}$, the three hyperedges are active and their reduced hyperedges are $\rho_3(e_1)=\{v_1,v_2\}$, $\rho_3(e_2)=\{v_2,v_3\}$, and $\rho_3(e_3)=\{v_1,v_2,v_3\}$. The poset $(\R_3,\subseteq)$ has five antichains: $\emptyset$, $\{\{v_1,v_2\}\}$, $\{\{v_2,v_3\}\}$, $\{\{v_1,v_2,v_3\}\}$, and $\{\{v_1,v_2\},\{v_2,v_3\}\}$. The last one is not valid because its union $\{v_1,v_2,v_3\}$ is a reduced hyperedge that is not contained in any of its members. Equivalently, the state $\{e_1,e_2\}$ is not reachable: $e_1$ and $e_2$ are both compatible only if $z_{v_1}=z_{v_2}=z_{v_3}=1$, which makes $e_3$ compatible as well. The remaining four antichains are valid and correspond to the four nodes of layer $N_4$ in Figure~\ref{fig:example-dd}, with states $\emptyset$, $\{e_1\}$, $\{e_2\}$, and $\{e_1,e_2,e_3\}$, respectively.}
 \end{example}
 
 
@@ -57,10 +56,12 @@ contained in some member of $\C$. Hence, the induced state is
 $
 s_i(\C)=
 \{e\in\A_i :
-\rho_i(e)\subseteq M \text{ for some } M\in\C\}.
+\rho_i(e)\subseteq M \text{ for some } M\in\C\}
+$\crev{, and its set of compatible reduced hyperedges is
 $
-The maximal elements of the corresponding ideal are exactly the members of
-$\C$. This gives the claimed bijection. \hfill$\square$
+I(s_i(\C))=\{R\in\R_i : R\subseteq M \text{ for some } M\in\C\},
+$
+that is, the ideal of $(\R_i,\subseteq)$ generated by $\C$. Since the members of $\C$ are pairwise incomparable, $\operatorname{Max}(I(s_i(\C)))=\C$. Conversely, for any reachable state $s_i$, hyperedges with the same reduced hyperedge are compatible together, so $s_i=\{e\in\A_i:\rho_i(e)\in I(s_i)\}=s_i(\operatorname{Max}(I(s_i)))$. Therefore, the maps $s_i\mapsto\operatorname{Max}(I(s_i))$ and $\C\mapsto s_i(\C)$ are inverses of each other, which gives the claimed bijection.} \hfill$\square$
 \end{proof}
 
 Counting antichains in a general poset is \#P-complete~\cite{provanBall1983complexity},
