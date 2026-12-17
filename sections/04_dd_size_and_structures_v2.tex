@@ -125,7 +125,7 @@ Fix an order $\sigma$. \crev{For every $i\in\{0,\ldots,n-1\}$}, each active edge
 \end{corollary}
 
 \begin{proof}
-\crev{Fix $i$ and consider a boundary vertex $v_j\in U_i$. By definition, $v_j$ shares a hyperedge with some vertex $v_k$ with $k>i$, so $i-j<k-j\le\operatorname{bw}_\sigma(G)$. Thus, all boundary vertices are among the last $\operatorname{bw}_\sigma(G)$ vertices of $U_i$ and $b_i(\sigma)\le\operatorname{bw}_\sigma(G)$. The result follows from Proposition~\ref{prop:vaw-cooccurrence}.} \hfill$\square$
+\crev{Consider a fix $i\in\{0,\ldots,n-1\}$ and a boundary vertex $v_j\in U_i$. By definition, $v_j$ shares a hyperedge with some vertex $v_k$ with $k>i$, so $i-j<k-j\le\operatorname{bw}_\sigma(G)$. Thus, all boundary vertices are among the last $\operatorname{bw}_\sigma(G)$ vertices of $U_i$ and $b_i(\sigma)\le\operatorname{bw}_\sigma(G)$. The result follows from Proposition~\ref{prop:vaw-cooccurrence}.} \hfill$\square$
 \end{proof}
 
 \crev{The second statement of Corollary~\ref{cor:vaw-bandwidth} also follows from the fact that the pathwidth of a graph is at most its bandwidth~\cite{bodlaender1998arboretum}. Moreover, Corollary~\ref{cor:vaw-bandwidth} relates our encoding to the DP model of Clausen et al.~\cite{clausen2024solving} discussed in Section~\ref{subsec:compact_DD_bpo}. An instance in which every monomial fits in a window of $w$ consecutive variables has bandwidth at most $w-1$, and their DP has $2^{w-1}$ states per stage. Thus, the compact DD is never wider than their state space. Note, however, that bounded bandwidth and bounded pathwidth of the co-occurrence graph are restrictive conditions for BPO because every hyperedge is a clique of $G^{\mathrm{co}}$, so both parameters are at least $|e|-1$ for every $e\in E$.}
