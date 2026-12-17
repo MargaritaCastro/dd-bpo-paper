@@ -587,9 +587,9 @@ TODO
 }
 
 \cresponse{
-We thank the reviewer for these suggestions. We have replaced Example~1 with a richer instance with five vertices and three overlapping hyperedges, whose compact DD has up to four nodes per layer. The example now lists the active hyperedge sets and the sets $\mathcal{L}_i$, explains one state transition, and shows root-terminal paths together with their points $(\mathbf{z}_v,\mathbf{z}_e)$. Section~3.2 now illustrates the arc sets on the same instance when they are defined, including an arc that fixes three variables at once. We also renamed the sets $\Gamma_j^1$ and $\Gamma_j^0$ as $A^1(j)$ and $A^0(j)$, to match the notation $A^{\rm out}(u)$ and $A^{\rm in}(u)$.
+We thank the reviewer for these suggestions. We have replaced Example~1 with a richer instance with five vertices and three overlapping hyperedges, whose compact DD has up to four nodes per layer. The example now lists the active hyperedge sets and the sets $\mathcal{L}_i$, explains one state transition, and shows root-terminal paths together with their points $(\mathbf{z}_v,\mathbf{z}_e)$. Section~3.2 now illustrates the arc sets on the same instance when they are defined. We also renamed the sets $\Gamma_j^1$ and $\Gamma_j^0$ as $A^1(j)$ and $A^0(j)$, to match the notation $A^{\rm out}(u)$ and $A^{\rm in}(u)$.
 
-\todomc{Pending: use the new example to illustrate reduced hyperedges and valid antichains (Section 4.1).}
+Lastly, the new Example~2 in Section~4.1 reuses this instance to illustrate reduced hyperedges, ideals, and valid antichains, and relates the valid antichains to the nodes of each layer of the DD in Figure~1.
 }
 
 \ccomment{
@@ -655,7 +655,7 @@ We agree and have removed this sentence from Section~3.1.
 }
 
 \cresponse{
-We agree. Section~4.1 now states that the ideal is taken in $(\mathcal{R}_i,\subseteq)$ and not in the Boolean lattice of all subsets of $U_i$, so it is downward closed only with respect to the reduced hyperedges in $\mathcal{R}_i$.
+We agree. Section~4.1 now states that the ideal is taken in $(\mathcal{R}_i,\subseteq)$ and not in the Boolean lattice of all subsets of $U_i$, so it contains only the subsets of a compatible reduced hyperedge that are themselves in $\mathcal{R}_i$.
 }
 
 \ccomment{
@@ -663,7 +663,7 @@ We agree. Section~4.1 now states that the ideal is taken in $(\mathcal{R}_i,\sub
 }
 
 \cresponse{
-TODO
+We thank the reviewer for this suggestion. The new Example~2 in Section~4.1 illustrates this sentence on the instance of Example~1. After assigning the first three vertices, $\{\{v_1,v_2\},\{v_2,v_3\}\}$ is an antichain of reduced hyperedges that is not valid, and the associated state $\{e_1,e_2\}$ is not reachable, since setting $z_{v_1}=z_{v_2}=z_{v_3}=1$ also makes $e_3$ compatible.
 }
 
 \ccomment{
