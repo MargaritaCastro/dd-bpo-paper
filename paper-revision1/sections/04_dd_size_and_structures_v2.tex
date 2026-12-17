@@ -40,13 +40,13 @@ Consider a vertex order $\sigma$\crev{, the compact DD $B=(N,A)$, and $i\in\{0,\
 \end{lemma}
 
 \begin{proof}
-We first show that each reachable state in $N_{\crev{i+1}}$ corresponds to a valid antichain in $(\rh{E}{i},\subseteq)$. Let $s_i$ be a reachable state and define $I(s_i)=\{\rh{e}{i}:e\in s_i\}\subseteq\rh{E}{i}$ as the set of reduced active hyperedges that are compatible in a reachable state $s_i$. Set $I(s_i)$ is downward closed because if $\rh{e'}{i}\in I(s_i)$ and $\rh{e}{i}\in\rh{E}{i}$ satisfies $\rh{e}{i}\subseteq \rh{e'}{i}$, then all vertices of $\rh{e}{i}$ also have value one under the current assignment, so $\rh{e}{i}$ is compatible as well. Therefore $\rh{e}{i}\in I(s_i)$, and $I(s_i)$ is an ideal. Since every ideal is determined by its maximal elements, let us define
+We first show that each reachable state in $N_{\crev{i+1}}$ corresponds to a valid antichain in $(\rh{E}{i},\subseteq)$. Let $s_i$ be a reachable state\crev{, fix an assignment of the vertices in $U_i$ that reaches $s_i$,} and define $I(s_i)=\{\rh{e}{i}:e\in s_i\}\subseteq\rh{E}{i}$ as the set of reduced active hyperedges that are compatible in a reachable state $s_i$. Set $I(s_i)$ is downward closed because if $\rh{e'}{i}\in I(s_i)$ and $\rh{e}{i}\in\rh{E}{i}$ satisfies $\rh{e}{i}\subseteq \rh{e'}{i}$, then all vertices of $\rh{e}{i}$ also have value one under \crev{this} assignment, so $\rh{e}{i}$ is compatible as well. Therefore $\rh{e}{i}\in I(s_i)$, and $I(s_i)$ is an ideal. Since every ideal is determined by its maximal elements, let us define
 $
 \operatorname{Max}(I(s_i)) = \{\rh{e}{i}\in I(s_i): \nexists \rh{e'}{i}\in I(s_i)\text{ with }\rh{e}{i}\subsetneq \rh{e'}{i}\}
 $
 as the set of maximal elements, which in turn form an antichain. Note that \crev{the antichain $\operatorname{Max}(I(s_i))$ is} also valid: if
 $\rh{e}{i}\in\rh{E}{i}$ satisfies $\rh{e}{i}\subseteq X(\operatorname{Max}(I(s_i)))$, then all
-vertices of $\rh{e}{i}$ have value one, so $\rh{e}{i}$ is compatible and hence belongs to $I(s_i)$. Because $I(s_i)$ is an ideal, $\rh{e}{i}$ is contained in some maximal element of $I(s_i)$.
+vertices of $\rh{e}{i}$ have value one\crev{, since each vertex of $X(\operatorname{Max}(I(s_i)))$ belongs to a compatible reduced hyperedge}, so $\rh{e}{i}$ is compatible and hence belongs to $I(s_i)$. Because $I(s_i)$ is an ideal, $\rh{e}{i}$ is contained in some maximal element of $I(s_i)$.
 
 Now, we show the other direction by assuming that $\C$ is a valid antichain. Consider the assignment on $U_i$ that sets the vertices in $X(\C)$ to one and the remaining vertices of $U_i$ to zero. Under this assignment, a reduced active hyperedge $\rh{e}{i}\in\rh{E}{i}$ is
 compatible if and only if $\rh{e}{i}\subseteq X(\C)$. By validity, every such $\rh{e}{i}$ is
