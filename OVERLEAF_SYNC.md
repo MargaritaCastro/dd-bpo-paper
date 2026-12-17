@@ -37,10 +37,8 @@ git commit -m "Describe tus cambios"
 Haz push solo de la carpeta que cambiaste (o de ambas):
 
 ```bash
-# Si cambiaste el paper
+# Si cambiaste el paper o la carta de respuesta
 git subtree push --prefix=paper-revision1 --rejoin --squash overleaf main
-
-# Si cambiaste la carta de respuesta
 git subtree push --prefix=response-letter --rejoin --squash overleaf-response main
 
 # Siempre al final
