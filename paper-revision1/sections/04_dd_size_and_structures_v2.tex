@@ -1,0 +1,267 @@
+% ======================================================================
+\section{DD size and special structures}
+\label{sec:bdd_size_structures}
+
+This section analyzes the DD size and uncovers special structures for which its size remains bounded. In what follows, we use the width of a DD $B=(N,A)$ to measure its size. Specifically, the width of layer $N_i$ for any $i \in \{1,\ldots,\crev{n+1}\}$ is the number of nodes in such layer (i.e., $|N_i|$), and the width of $B$ is the maximum width over all layers, that is,  $\max_{i \in \{1,\ldots,\crev{n+1}\}} |N_i|$. 
+
+While the compact DD encoding presented in Section~\ref{sec:dds_for_bpo} gives us an extended formulation for BPO, it is exponential in size for general BPO instances, and thus, impractical. Indeed, since the DD nodes correspond to states that store subsets of hyperedges and we have at most $n = |V|$ binary variables, their width is, in the worst case, $O(2^{n-1})$. Nonetheless, we can identify structural conditions under which the DD size remains small, and, as shown in Section \ref{sec:dd_separation}, construct strong valid inequalities for these structures. In what follows, we use the set of compatible active hyperedges in a layer to characterize \crev{the number of nodes in each layer, and hence the DD width}. \crev{Specifically, Section~\ref{subsec:states_valid_antichains} characterizes the DD width through valid antichains, Section~\ref{subsec:vaw_treewidth_relation} relates this characterization to classical width parameters of the hypergraph, and Section~\ref{subsec:small_bdds_literature} studies the hypergraph structures that support well-known BPO inequalities.}
+
+
+\subsection{Valid antichains and compact DD width}
+\label{subsec:states_valid_antichains}
+
+We now analyze the width of the compact DD relying on the fact that active hyperedges do not behave independently. Indeed, if one hyperedge contains another, then the compatibility of the larger one forces compatibility of the other. Thus, the number of reachable states in a layer can be \crev{much smaller than $2^{|E|}$} for many hypergraphs.
+
+In what follows, we use standard terminology for posets, chains, antichains, and ideals used in discrete mathematics~\cite{stanley2012enumerative}. A \emph{poset} is a set equipped with a reflexive, antisymmetric, and transitive order. In our case, we consider set inclusions and illustrate these concepts with the poset $(2^{\{1,2,3\}}, \subseteq)$ as a running example.  A \emph{chain} is a subset of a poset in which each pair of elements is comparable, for example, $\{\{1\},\{1,2\}, \{1,2,3\}\}$ is a chain since $\{1\}\subseteq \{1,2\}\subseteq \{1,2,3\} $. An \emph{antichain} is a set of pairwise incomparable elements (e.g., $\{\{1,2\},\{2,3\}\}$). An \emph{ideal} is a downward-closed subset of a poset: whenever it contains an element, it also contains all smaller elements. \crev{For example, $\{\emptyset, \{1\}, \{2\},\{1,2\}\}$ is an ideal of $(2^{\{1,2,3\}}, \subseteq)$, which is neither a chain (since $\{1\}$ and $\{2\}$ are incomparable) nor an antichain (since $\{1\}\subseteq \{1,2\}$).} %Thus, if an ideal contains $\{1,2,3\}$, it must also contain every subset in the poset contained in $\{1,2,3\}$.
+
+Now consider a DD with a vertex order $\sigma=(v_1,\ldots,v_n)$ and \crev{the nodes reached after assigning the vertices in $U_i$, which form layer $N_{i+1}$,} for some $i \in \{\crev{0},\ldots,\crev{n-1}\}$. For each active hyperedge $e\in\A_i$, we define its \emph{reduced active hyperedge} by $\rh{e}{i}=e\cap U_i$, that is, \crev{the vertices of $e$ that have already been assigned}. Let $\rh{E}{i}=\{\rh{e}{i}:e\in\A_i\} $ be the set of distinct reduced active hyperedges \crev{after assigning $U_i$}, partially ordered by inclusion. 
+
+\crev{Recall that $e\in\A_i$ is compatible if all vertices in $\rh{e}{i}$ have value one, and we say that $\rh{e}{i}$ is compatible in that case. Thus, active hyperedges with the same reduced hyperedge are always compatible together, and a state is completely determined by its set of compatible reduced hyperedges.} If $\rh{e}{i},\rh{e'}{i}\in\rh{E}{i}$ are two reduced hyperedges such that  $\rh{e}{i}\subseteq \rh{e'}{i}$, then compatibility of $\rh{e'}{i}$ implies compatibility of $\rh{e}{i}$. Hence, the compatible reduced hyperedges in any reachable state form an ideal of the poset $(\rh{E}{i},\subseteq)$ \crev{(i.e., it contains only the subsets of a compatible reduced hyperedge that are themselves in $\rh{E}{i}$). Note that such an ideal} is determined by its maximal elements, which form an antichain. \crev{However,} not every antichain encodes a reachable state because the union of the antichain may force additional reduced hyperedges to be compatible\crev{, which motivates the following definition.}
+
+Given an antichain $\C$ of $(\rh{E}{i}, \subseteq)$, we define
+$ X(\C)=\bigcup_{\rh{e}{i}\in\C}\rh{e}{i} $ as the union of all reduced hyperedges in $\C$.
+We call $\C$ a \emph{valid antichain} \crev{for $U_i$} if
+\[
+\forall \rh{e}{i}\in\rh{E}{i},\ \rh{e}{i}\subseteq X(\C)
+\quad\Longrightarrow\quad
+\exists \rh{e'}{i}\in\C\text{ such that }\rh{e}{i}\subseteq \rh{e'}{i}.
+\]
+In other words, \crev{$\C$ is valid if, after setting all vertices in $X(\C)$ to one, every reduced hyperedge that becomes compatible is contained in some member of $\C$}. Example~\ref{exa:valid-antichains} illustrates these concepts, while Lemma \ref{lem:valid_antichains} uses these definitions and observations to characterize the reachable states at layer $N_{\crev{i+1}}$ by valid antichains.
+
+
+\begin{example}\label{exa:valid-antichains}
+\crev{Consider the instance of Example~\ref{exa:bpo-dd} with order $\sigma=(v_1,\ldots,v_5)$. After assigning $U_3=\{v_1,v_2,v_3\}$, the three hyperedges are active and their reduced hyperedges are $\rh{e_1}{3}=\{v_1,v_2\}$, $\rh{e_2}{3}=\{v_2,v_3\}$, and $\rh{e_3}{3}=\{v_1,v_2,v_3\}$. The poset $(\rh{E}{3},\subseteq)$ has five antichains: $\emptyset$, $\{\{v_1,v_2\}\}$, $\{\{v_2,v_3\}\}$, $\{\{v_1,v_2,v_3\}\}$, and $\{\{v_1,v_2\},\{v_2,v_3\}\}$. The last one is not valid because its union $\{v_1,v_2,v_3\}$ is a reduced hyperedge that is not contained in any of its members. Equivalently, the state $\{e_1,e_2\}$ is not reachable: $e_1$ and $e_2$ are both compatible only if $z_{v_1}=z_{v_2}=z_{v_3}=1$, which makes $e_3$ compatible as well. The remaining four antichains are valid and correspond to the four nodes of layer $N_4$ in Figure~\ref{fig:example-dd}, with states $\emptyset$, $\{e_1\}$, $\{e_2\}$, and $\{e_1,e_2,e_3\}$, respectively.}
+\end{example}
+
+
+\begin{lemma}
+\label{lem:valid_antichains}
+Consider a vertex order $\sigma$\crev{, the compact DD $B=(N,A)$, and $i\in\{0,\ldots,n-1\}$}. The reachable states after assigning \crev{the vertices in $U_i$ (i.e., the nodes in layer $N_{i+1}$)} are in bijection with the valid antichains of $(\rh{E}{i},\subseteq)$.
+\end{lemma}
+
+\begin{proof}
+We first show that each reachable state in $N_{\crev{i+1}}$ corresponds to a valid antichain in $(\rh{E}{i},\subseteq)$. Let $s_i$ be a reachable state and define $I(s_i)=\{\rh{e}{i}:e\in s_i\}\subseteq\rh{E}{i}$ as the set of reduced active hyperedges that are compatible in a reachable state $s_i$. Set $I(s_i)$ is downward closed because if $\rh{e'}{i}\in I(s_i)$ and $\rh{e}{i}\in\rh{E}{i}$ satisfies $\rh{e}{i}\subseteq \rh{e'}{i}$, then all vertices of $\rh{e}{i}$ also have value one under the current assignment, so $\rh{e}{i}$ is compatible as well. Therefore $\rh{e}{i}\in I(s_i)$, and $I(s_i)$ is an ideal. Since every ideal is determined by its maximal elements, let us define
+$
+\operatorname{Max}(I(s_i)) = \{\rh{e}{i}\in I(s_i): \nexists \rh{e'}{i}\in I(s_i)\text{ with }\rh{e}{i}\subsetneq \rh{e'}{i}\}
+$
+as the set of maximal elements, which in turn form an antichain. Note that \crev{the antichain $\operatorname{Max}(I(s_i))$ is} also valid: if
+$\rh{e}{i}\in\rh{E}{i}$ satisfies $\rh{e}{i}\subseteq X(\operatorname{Max}(I(s_i)))$, then all
+vertices of $\rh{e}{i}$ have value one, so $\rh{e}{i}$ is compatible and hence belongs to $I(s_i)$. Because $I(s_i)$ is an ideal, $\rh{e}{i}$ is contained in some maximal element of $I(s_i)$.
+
+Now, we show the other direction by assuming that $\C$ is a valid antichain. Consider the assignment on $U_i$ that sets the vertices in $X(\C)$ to one and the remaining vertices of $U_i$ to zero. Under this assignment, a reduced active hyperedge $\rh{e}{i}\in\rh{E}{i}$ is
+compatible if and only if $\rh{e}{i}\subseteq X(\C)$. By validity, every such $\rh{e}{i}$ is
+contained in some member of $\C$. Hence, the induced state is
+$
+s_i(\C)=
+\{e\in\A_i :
+\rh{e}{i}\subseteq \rh{e'}{i} \text{ for some } \rh{e'}{i}\in\C\}
+$\crev{, and its set of compatible reduced hyperedges is
+$
+I(s_i(\C))=\{\rh{e}{i}\in\rh{E}{i} : \rh{e}{i}\subseteq \rh{e'}{i} \text{ for some } \rh{e'}{i}\in\C\},
+$
+that is, the ideal of $(\rh{E}{i},\subseteq)$ generated by $\C$. Since the members of $\C$ are pairwise incomparable, $\operatorname{Max}(I(s_i(\C)))=\C$. Conversely, for any reachable state $s_i$, hyperedges with the same reduced hyperedge are compatible together, so $s_i=\{e\in\A_i:\rh{e}{i}\in I(s_i)\}=s_i(\operatorname{Max}(I(s_i)))$. Therefore, the maps $s_i\mapsto\operatorname{Max}(I(s_i))$ and $\C\mapsto s_i(\C)$ are inverses of each other, which gives the claimed bijection.} \hfill$\square$
+\end{proof}
+
+Counting antichains in a general poset is \#P-complete~\cite{provanBall1983complexity},
+so \crev{we do not use valid antichains to compute the DD width in practice}. They are,
+however, a useful structural guide: good orders are those that make reduced active
+hyperedges comparable, or even identical, as often as possible.
+
+\crev{We now use this notation to bound the size of the compact DD (see Proposition~\ref{thm:vaw_polynomial_bdd}).} To do so, let $\operatorname{VA}_i(\sigma)$ denote the set of valid antichains of
+$(\rh{E}{i},\subseteq)$ \crev{for $U_i$} under order $\sigma$. By Lemma~\ref{lem:valid_antichains}, the compact-DD width at layer $N_{i}$ is $ |\operatorname{VA}_{i-1}(\sigma)|$ \crev{for each $i\in\{1,\ldots,n\}$}. Therefore, the maximum width induced by $\sigma$ is $W(\sigma)\crev{:=}\max_{\crev{i\in\{0,\ldots,n-1\}}} |\operatorname{VA}_i(\sigma)|$, and the valid-antichain width of $G$ is $\operatorname{VAW}(G)\crev{:=}\min_{\sigma} W(\sigma)$.
+
+\begin{proposition}
+\label{thm:vaw_polynomial_bdd}
+\crev{For every hypergraph $G=(V,E)$ and vertex order $\sigma$, the compact DD under $\sigma$ has at most $|V|\,W(\sigma)$ non-terminal nodes and $2|V|\,W(\sigma)$ arcs.}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:valid_antichains}, each layer $N_i$ contains exactly
+$|\operatorname{VA}_{i-1}(\sigma)|$ reachable states, for each $i\in \{1,\ldots,\crev{|V|}\}$. Therefore, the number of non-terminal nodes is
+\[
+\sum_{i=1}^{\crev{|V|}} |\operatorname{VA}_{i-1}(\sigma)|
+\le |V|\,\max_{i\in \{0,\ldots,\crev{|V|-1}\}} |\operatorname{VA}_i(\sigma)|  = |V|\,W(\sigma).
+\]
+\crev{The bound on the number of arcs follows because each non-terminal node has at most two outgoing arcs.} \hfill$\square$
+\end{proof}
+
+\crev{Thus, the compact DD has polynomial size whenever $W(\sigma)$ is bounded by a polynomial in $|V|$ and $|E|$, and it has $O(|V|)$ nodes and arcs whenever $W(\sigma)$ is bounded by a constant. In these cases, the extended formulation \eqref{model:bpo-extended-dd} also has polynomial size, and the corresponding BPO instances can be solved in polynomial time provided that the order $\sigma$ is given. Note that Proposition~\ref{thm:vaw_polynomial_bdd} concerns our compact DD encoding and not every DD representation of $\SG$. Sections~\ref{subsec:vaw_treewidth_relation} and~\ref{subsec:small_bdds_literature} identify hypergraphs for which such orders exist and can be built explicitly.}
+
+
+\subsection{Valid-antichain width and classical width parameters}
+\label{subsec:vaw_treewidth_relation}
+
+\crev{We now relate the valid-antichain width to classical width parameters of the hypergraph. We first show that the pathwidth of two graphs associated with the hypergraph, as well as its bandwidth, bound the valid-antichain width from above (Propositions~\ref{prop:vaw-cooccurrence} and~\ref{prop:vaw-incidence-pathwidth}). We then show that these conditions are sufficient but not necessary, and that the valid-antichain width is incomparable with the incidence treewidth used to build polynomial-size extended formulations for BPO from a DNNF representation~\cite{capelliDelPiaDiGregorio2024kc} (Proposition~\ref{prop:va-vs-treewidth}).}
+
+\crev{We start with the graphs and parameters used in this section, and refer the reader to~\cite{bodlaender1998arboretum,diestel2017graph} for further details. Given a hypergraph $G=(V,E)$, its \emph{co-occurrence graph} $G^{\mathrm{co}}$ has vertex set $V$ and an edge between two vertices if they belong to a common hyperedge~\cite{clausen2024solving}. Its \emph{incidence graph} $G^{\mathrm{inc}}$ is the bipartite graph with node set $V\cup E$ and an edge between $v\in V$ and $e\in E$ if $v\in e$. A \emph{path decomposition} of a graph is a sequence $X_1,\ldots,X_r$ of subsets of its nodes, called bags, such that (i) every node belongs to some bag, (ii) the two endpoints of every edge belong to a common bag, and (iii) the bags that contain any given node are consecutive in the sequence. Its width is $\max_{t\in\{1,\ldots,r\}}|X_t|-1$, and the \emph{pathwidth} $\operatorname{pw}(\cdot)$ of a graph is the minimum width over all its path decompositions (i.e., a number that shows how close the graph is to being a path). Tree decompositions and the treewidth $\operatorname{tw}(\cdot)$ are defined analogously with the bags arranged in a tree instead of a sequence, so the treewidth of a graph is at most its pathwidth. Lastly, we refer to $\operatorname{ipw}(G)=\operatorname{pw}(G^{\mathrm{inc}})$ and $\operatorname{itw}(G)=\operatorname{tw}(G^{\mathrm{inc}})$ as the \emph{incidence pathwidth} and the \emph{incidence treewidth} of $G$, respectively.}
+
+\crev{Our first result uses the co-occurrence graph. For a hypergraph $G=(V,E)$ and an order $\sigma=(v_1,\ldots,v_n)$ with $U_i=\{v_1,\ldots,v_i\}$ defined as in Section~\ref{subsec:compact_DD_bpo}, let
+$b_i(\sigma)=\left|\{v\in U_i : \exists\, e\in E \text{ with } v\in e \text{ and } e\nsubseteq U_i\}\right|$
+be the number of \emph{boundary} vertices at $U_i$, that is, the assigned vertices that belong to an active hyperedge. Equivalently, the boundary vertices are the vertices of $U_i$ with a neighbor outside $U_i$ in $G^{\mathrm{co}}$.} The \emph{vertex separation} of $\sigma$ is \crev{$\operatorname{vs}_\sigma(G^{\mathrm{co}})=\max_{i\in\{1,\ldots,n\}} b_i(\sigma)$, and the \emph{vertex separation number} is $\operatorname{vs}(G^{\mathrm{co}})=\min_\sigma \operatorname{vs}_\sigma(G^{\mathrm{co}})$.} By a classical result, the vertex separation number \crev{of a graph} coincides with \crev{its} pathwidth~\cite{kinnersley1992pathwidth}.
+
+\begin{proposition}\label{prop:vaw-cooccurrence}
+\crev{For every hypergraph $G=(V,E)$ and vertex order $\sigma$, $W(\sigma)\le 2^{\operatorname{vs}_\sigma(G^{\mathrm{co}})}$. Consequently, $\operatorname{VAW}(G)\le 2^{\operatorname{pw}(G^{\mathrm{co}})}$.}
+\end{proposition}
+
+\begin{proof}
+\crev{Fix $i\in\{0,\ldots,n-1\}$ and let $S_i=\bigcup_{e\in\A_i}\rh{e}{i}$ be the set of boundary vertices at $U_i$, so $|S_i|=b_i(\sigma)$. Consider a valid antichain $\C$ of $(\rh{E}{i},\subseteq)$. By definition, $X(\C)\subseteq S_i$. Moreover, $\C$ is determined by $X(\C)$: by validity, the reduced hyperedges contained in $X(\C)$ are exactly those contained in some member of $\C$, and since the members of $\C$ are pairwise incomparable, $\C$ is the set of maximal elements among them. Hence, the valid antichains are in one-to-one correspondence with a family of subsets of $S_i$, and $|\operatorname{VA}_i(\sigma)|\le 2^{b_i(\sigma)}$. Taking the maximum over $i$ gives $W(\sigma)\le 2^{\operatorname{vs}_\sigma(G^{\mathrm{co}})}$, and minimizing over $\sigma$ together with the identity $\operatorname{vs}(G^{\mathrm{co}})=\operatorname{pw}(G^{\mathrm{co}})$~\cite{kinnersley1992pathwidth} gives the second statement.} \hfill$\square$
+\end{proof}
+
+\crev{The bound of Proposition~\ref{prop:vaw-cooccurrence} is tight for ordinary graphs (i.e., rank-two hypergraphs), for which the co-occurrence graph is the graph itself.}
+
+\begin{corollary}\label{cor:vaw-pathwidth}
+For every ordinary graph $G=(V,E)$, $\operatorname{VAW}(G)=2^{\operatorname{vs}(G)}=2^{\operatorname{pw}(G)}$.
+\end{corollary}
+
+\begin{proof}
+Fix an order $\sigma$. \crev{For every $i$}, each active edge has exactly one endpoint in $U_i$ and one outside, so every reduced active edge is a singleton $\{v\}$ with $v$ a boundary vertex, and these singletons are pairwise incomparable. Hence every subset of the $b_i(\sigma)$ boundary singletons is a valid antichain, giving $|\operatorname{VA}_i(\sigma)|=2^{b_i(\sigma)}$. Since $x\mapsto 2^x$ is increasing, $W(\sigma)=\max_i 2^{b_i(\sigma)}=2^{\operatorname{vs}_\sigma(G)}$, and minimizing over $\sigma$ yields $\operatorname{VAW}(G)=2^{\operatorname{vs}(G)}$. The identity $\operatorname{vs}(G)=\operatorname{pw}(G)$~\cite{kinnersley1992pathwidth} gives the last equality. \hfill$\square$
+\end{proof}
+
+\crev{A second consequence of Proposition~\ref{prop:vaw-cooccurrence} concerns the bandwidth, a parameter that has been used in the DD literature to explain the size of a DD through the constraint matrix of the problem~\cite{bergman2016decision}. In our setting, the bandwidth of $G$ under an order $\sigma$ is the largest distance in $\sigma$ between two vertices that share a hyperedge, that is, $\operatorname{bw}_\sigma(G)=\max\{|j-k| : v_j,v_k\in e \text{ for some } e\in E\}$, and the bandwidth of $G$ is $\operatorname{bw}(G)=\min_\sigma\operatorname{bw}_\sigma(G)$.}
+
+\begin{corollary}\label{cor:vaw-bandwidth}
+\crev{For every hypergraph $G=(V,E)$ and vertex order $\sigma$, $W(\sigma)\le 2^{\operatorname{bw}_\sigma(G)}$. Consequently, $\operatorname{VAW}(G)\le 2^{\operatorname{bw}(G)}$.}
+\end{corollary}
+
+\begin{proof}
+\crev{Fix $i$ and consider a boundary vertex $v_j\in U_i$. By definition, $v_j$ shares a hyperedge with some vertex $v_k$ with $k>i$, so $i-j<k-j\le\operatorname{bw}_\sigma(G)$. Thus, all boundary vertices are among the last $\operatorname{bw}_\sigma(G)$ vertices of $U_i$ and $b_i(\sigma)\le\operatorname{bw}_\sigma(G)$. The result follows from Proposition~\ref{prop:vaw-cooccurrence}.} \hfill$\square$
+\end{proof}
+
+\crev{The second statement of Corollary~\ref{cor:vaw-bandwidth} also follows from the fact that the pathwidth of a graph is at most its bandwidth~\cite{bodlaender1998arboretum}. Moreover, Corollary~\ref{cor:vaw-bandwidth} relates our encoding to the DP model of Clausen et al.~\cite{clausen2024solving} discussed in Section~\ref{subsec:compact_DD_bpo}. An instance in which every monomial fits in a window of $w$ consecutive variables has bandwidth at most $w-1$, and their DP has $2^{w-1}$ states per stage. Thus, the compact DD is never wider than their state space. Note, however, that bounded bandwidth and bounded pathwidth of the co-occurrence graph are restrictive conditions for BPO because every hyperedge is a clique of $G^{\mathrm{co}}$, so both parameters are at least $|e|-1$ for every $e\in E$. The incidence graph avoids this issue.}
+
+\begin{proposition}\label{prop:vaw-incidence-pathwidth}
+\crev{For every hypergraph $G=(V,E)$, $\operatorname{VAW}(G)\le 2^{\operatorname{ipw}(G)}$.}
+\end{proposition}
+
+\begin{proof}
+\crev{Let $X_1,\ldots,X_r$ be a path decomposition of $G^{\mathrm{inc}}$ of width $k=\operatorname{ipw}(G)$. For each $v\in V$, let $f(v)$ be the index of the first bag that contains $v$, and let $\sigma=(v_1,\ldots,v_n)$ be any vertex order such that $f(v_1)\le\cdots\le f(v_n)$. Fix $i\in\{1,\ldots,n-1\}$ and let $t=f(v_{i+1})$, so $f(v)\le t$ for every $v\in U_i$ and $f(v)\ge t$ for every $v\notin U_i$.}
+
+\crev{We first show that every active hyperedge $e\in\A_i$ satisfies $e\in X_t$ or $\rh{e}{i}\subseteq X_t$. Since $e$ is active, it has a vertex $w\notin U_i$, and by condition (ii) some bag contains both $e$ and $w$. The index of this bag is at least $f(w)\ge t$. Thus, if $e\notin X_t$, condition (iii) implies that all the bags that contain $e$ have an index larger than $t$. Now consider any $u\in\rh{e}{i}$. By condition (ii), $u$ belongs to a bag with an index larger than $t$ (i.e., one that also contains $e$), while its first bag has index $f(u)\le t$. Therefore, $u\in X_t$ by condition (iii).}
+
+\crev{As a consequence, the state reached after assigning $U_i$ is determined by the values of the vertices in $X_t\cap U_i$, which define the compatibility of every active hyperedge that is not in $X_t$, together with the compatibility of each active hyperedge in $X_t$. Since $v_{i+1}\in X_t\setminus U_i$, these are at most $|X_t|-1\le k$ binary values, so there are at most $2^k$ reachable states after assigning $U_i$. The cases $i=0$ and $i=n$ are trivial since there is a single reachable state. Hence, $W(\sigma)\le 2^{k}$ by Lemma~\ref{lem:valid_antichains}.} \hfill$\square$
+\end{proof}
+
+\crev{The two pathwidth parameters are related as follows. Every hyperedge is a clique of $G^{\mathrm{co}}$ and is thus contained in some bag of any path decomposition of $G^{\mathrm{co}}$~\cite{bodlaender1998arboretum}. Inserting a copy of this bag extended with the node $e$, for each $e\in E$, yields a path decomposition of $G^{\mathrm{inc}}$, so $\operatorname{ipw}(G)\le\operatorname{pw}(G^{\mathrm{co}})+1$. In contrast, $\operatorname{ipw}(G)$ can be much smaller than $\operatorname{pw}(G^{\mathrm{co}})$: a hypergraph with a single hyperedge that contains all its $n$ vertices has $\operatorname{ipw}(G)=1$ and $\operatorname{pw}(G^{\mathrm{co}})=n-1$. Together with Proposition~\ref{thm:vaw_polynomial_bdd}, Propositions~\ref{prop:vaw-cooccurrence} and~\ref{prop:vaw-incidence-pathwidth} imply that the compact DD has $O(|V|)$ nodes for any class of hypergraphs with bounded bandwidth, bounded pathwidth of the co-occurrence graph, or bounded incidence pathwidth.}
+
+\crev{We now show that these conditions are not necessary and that the picture changes when pathwidth is replaced by treewidth. Since $\operatorname{itw}(G)\le\operatorname{ipw}(G)$, the hypergraphs covered by Proposition~\ref{prop:vaw-incidence-pathwidth} have bounded incidence treewidth, which is the parameter used in~\cite{capelliDelPiaDiGregorio2024kc}. However, as stated in Proposition~\ref{prop:va-vs-treewidth}, neither of the two parameters bounds the other.}
+
+\begin{proposition} \label{prop:va-vs-treewidth}
+\crev{Bounded incidence treewidth does not imply bounded valid-antichain width, and bounded valid-antichain width does not imply bounded incidence treewidth.}
+\end{proposition}
+
+\begin{proof}
+We first show that bounded incidence treewidth does not imply bounded VAW. Consider $T_h=(V,E)$, the complete binary tree of height $h$, where each edge has exactly two vertices. Since $T_h$ is a tree, its treewidth is one. Moreover, the incidence graph of $T_h$ is obtained by subdividing every edge of $T_h$ once, so each original edge becomes an incidence node adjacent to its two endpoints; the incidence graph is therefore also a tree and has treewidth one. On the other hand, complete binary trees have unbounded pathwidth as $h$ grows~\cite{diestel2017graph}. Hence, by Corollary~\ref{cor:vaw-pathwidth}, $\operatorname{VAW}(T_h)=2^{\operatorname{pw}(T_h)}$ is also unbounded. Thus, the family $\{T_h\}_{h\ge 1}$ has bounded incidence treewidth but unbounded VAW.
+
+We now show \crev{that} the converse also fails. Let $A=\{a_1,\ldots,a_p\}$ and
+$B=\{b_1,\ldots,b_q\}$ be sets of vertices, and define a hypergraph $G=(V,E)$ with $V=A\cup B$, and $E=\{A\cup\{b\}: b\in B\}$. Order all vertices of $A$ first and then all vertices of $B$. \crev{For every $U_i$ under} this order, all active hyperedges have the same reduced active hyperedge. Therefore, there are at most two valid antichains, the empty one and the singleton containing that common
+reduced hyperedge, so $|\operatorname{VA}_i(\sigma)| \le 2$. On the other hand, the incidence graph contains \crev{the complete bipartite graph $K_{p,q}$ between $A$ and the hyperedges, so the incidence treewidth is at least $\min\{p,q\}$, which is unbounded as both $p$ and $q$ grow.}\hfill$\square$
+\end{proof}
+
+\crev{Two remarks are in order. First, the second family in the proof of Proposition~\ref{prop:va-vs-treewidth} also has unbounded incidence pathwidth, so the conditions of Propositions~\ref{prop:vaw-cooccurrence} and~\ref{prop:vaw-incidence-pathwidth} are sufficient but not necessary for a bounded valid-antichain width. Second, both families are acyclic: $T_h$ is Berge-acyclic, a case in which the standard linearization is already integral~\cite{delPiaKhajavirad2018acyclic}, and the second family is $\beta$-acyclic, a class for which polynomial-size extended formulations are known~\cite{capelliDelPiaDiGregorio2024kc}. Thus, these families separate the two parameters, but they do not lie outside the known tractable classes. Section~\ref{subsec:small_bdds_literature} presents a family with bounded valid-antichain width that is neither $\beta$-acyclic nor of bounded incidence treewidth.}
+
+\crev{Lastly, we note that all the results in this section assume that a suitable vertex order is given. Finding an order of minimum width is NP-hard in general because, by Corollary~\ref{cor:vaw-pathwidth}, for ordinary graphs it is equivalent to computing the vertex separation number, whose decision version is NP-complete~\cite{kinnersley1992pathwidth}. Similarly, minimizing the bandwidth is NP-hard~\cite{papadimitriou1976bandwidth}. Nonetheless, any vertex order $\sigma$ (e.g., one returned by a bandwidth or pathwidth heuristic) comes with the guarantee $W(\sigma)\le 2^{\operatorname{vs}_\sigma(G^{\mathrm{co}})}\le 2^{\operatorname{bw}_\sigma(G)}$, which can be evaluated in polynomial time before building the DD. For the structures of Section~\ref{subsec:small_bdds_literature}, the orders are given explicitly.}
+
+
+\subsection{Small exact DDs for literature structures}
+\label{subsec:small_bdds_literature}
+
+We now show that there exist well-known hypergraph structures with a bounded compact DD encoding. \crev{Specifically, we show that flowers and cycles have this property, as stated in Propositions \ref{prop:flower} and \ref{prop:cycle}, respectively.} We focus on these two structures since flower~\cite{delPiaKhajavirad2018acyclic} and  $\beta$-cycle~\cite{delPiaDiGregorio2021chvatal,delPiaWalter2024simple} inequalities are \crev{defined on closely related structures, which makes them natural supports for} our DD-based cutting plane approach. \crev{For flowers, the bound follows directly from Proposition~\ref{prop:vaw-incidence-pathwidth}. For cycles, we consider a more general family for which the incidence pathwidth is unbounded, and thus, the valid antichain characterization of Section~\ref{subsec:states_valid_antichains} is needed to find appropriate vertex orders.}
+
+\begin{proposition}\label{prop:flower}
+\crev{Let $G=(V,E)$ be a flower with center hyperedge $e_0$ and petals $T=\{e_1,\ldots,e_m\}$, and let $G_T=(V,T)$ be the hypergraph of its petals. Then, $\operatorname{VAW}(G)\le 2^{\operatorname{ipw}(G_T)+1}$. In particular, $\operatorname{VAW}(G)\le 4$ if the petals are pairwise disjoint.}
+\end{proposition}
+
+\begin{proof}
+\crev{Consider a path decomposition of the incidence graph of $G_T$ of width $\operatorname{ipw}(G_T)$. The incidence graph of $G$ has one additional node, $e_0$, which is adjacent only to vertices of $V$. Thus, adding $e_0$ to every bag yields a path decomposition of $G^{\mathrm{inc}}$ of width $\operatorname{ipw}(G_T)+1$, and the first statement follows from Proposition~\ref{prop:vaw-incidence-pathwidth}.}
+
+\crev{If the petals are pairwise disjoint, the incidence graph of $G_T$ consists of one star per petal and isolated vertices. A path decomposition of width one is obtained by considering the petals one at a time with a bag $\{e_j,v\}$ for each $v\in e_j$, followed by a bag $\{v\}$ for each vertex $v$ that belongs to no petal. Hence, $\operatorname{ipw}(G_T)\le 1$ and $\operatorname{VAW}(G)\le 4$. Note that the resulting vertex order considers the vertices petal by petal, followed by the remaining vertices of the center.} \hfill$\square$
+\end{proof}
+
+\crev{Proposition~\ref{prop:flower} covers flowers whose petals overlap outside the center, with a bound that depends on the overlap pattern through $\operatorname{ipw}(G_T)$. For example, if the petals can be ordered so that only consecutive petals intersect, then the bags $\{e_j,v\}$ for the vertices $v$ that belong only to $e_j$ and $\{e_j,e_{j+1},v\}$ for $v\in e_j\cap e_{j+1}$ give $\operatorname{ipw}(G_T)\le 2$, and thus, $\operatorname{VAW}(G)\le 8$. Moreover, the proof of Proposition~\ref{prop:flower} does not use the condition that the intersections of the petals with the center are pairwise disjoint, so the bound also holds when this condition is relaxed. Note that the bound of four applies to the flowers originally defined in~\cite{delPiaKhajavirad2018acyclic}, whose petals are pairwise disjoint.}
+
+\crev{We now turn to cycles.} In what follows, a cycle hypergraph is one whose hyperedges can be ordered cyclically so that each hyperedge intersects only its two cyclic neighbors. \crev{The hyperedges of a cycle hypergraph with at least four hyperedges form a $\beta$-cycle as defined in Section~\ref{sec:bpo_and_structures}, with the additional property that nonconsecutive hyperedges are disjoint. In contrast, the nonconsecutive hyperedges of a general $\beta$-cycle may intersect, and such hypergraphs are not covered by our results.} \crev{We also consider the following generalization. A \emph{thick cycle hypergraph} is obtained from a cycle hypergraph with hyperedges $c_0,\ldots,c_L$, which we call \emph{cores}, by replacing each core $c_h$ with a nonempty group $E_h$ of hyperedges of the form $c_h\cup P$, where the sets $P$ of a group are pairwise disjoint sets of new vertices, which we call the \emph{private} vertices of the hyperedge (at most one of these sets is empty). Thus, two hyperedges of the same group intersect exactly in their core, and two hyperedges of different groups intersect only if their cores are cyclic neighbors. A cycle hypergraph is a thick cycle hypergraph in which every group has a single hyperedge.}
+
+\begin{proposition}\label{prop:cycle}
+\crev{Let $G=(V,E)$ be a thick cycle hypergraph. Then, $\operatorname{VAW}(G)\le 8$. Moreover, $\operatorname{VAW}(G)\le 6$ if every hyperedge has at most one private vertex and, in particular, if $G$ is a cycle hypergraph.}
+\end{proposition}
+
+\begin{proof}
+\crev{Label the cores $c_0,c_1,\ldots,c_L$ by walking around the cycle from an arbitrary core $c_0$, so that $c_1$ and $c_L$ are the two cyclic neighbors of $c_0$ and $c_{L-1}$ is adjacent to $c_L$. The vertex order $\sigma$ handles the groups one at a time. For $h=0,1,\ldots,L$, it first considers all not-yet-assigned vertices of the core $c_h$ and then the private vertices of the hyperedges in $E_h$, one hyperedge after the other. Ties are broken arbitrarily.}
+
+\crev{We now characterize the reduced hyperedges after assigning $U_i$, for any $i$. With a slight abuse of notation, let $\rh{c_h}{i}=c_h\cap U_i$. Since the private vertices of a hyperedge are assigned consecutively and only after its core is complete, at most one active hyperedge has some of its private vertices assigned. We denote it by $e^*$ when it exists, and note that it never exists if every hyperedge has at most one private vertex. Every other active hyperedge $e\in E_h$ satisfies $\rh{e}{i}=\rh{c_h}{i}$, while $\rh{e^*}{i}\supsetneq \rh{c_h}{i}=c_h$ if $e^*\in E_h$. Hence, each group contributes at most one reduced hyperedge other than $\rh{e^*}{i}$. We bound the number of valid antichains according to the group $E_h$ that $\sigma$ is handling.}
+
+\crev{If $h=0$, the only active hyperedges are those of $E_0$, $E_1$, and $E_L$, and $\rh{c_1}{i}\subseteq \rh{c_0}{i}$ and $\rh{c_L}{i}\subseteq \rh{c_0}{i}$ because every assigned vertex of $c_1$ or $c_L$ belongs to $c_0$. Thus, the possible valid antichains are $\emptyset$, $\{\rh{c_1}{i}\}$, $\{\rh{c_L}{i}\}$, $\{\rh{c_1}{i},\rh{c_L}{i}\}$, $\{\rh{c_0}{i}\}$, and $\{\rh{e^*}{i}\}$, that is, at most six, and at most five without $e^*$.}
+
+\crev{If $1\le h<L-1$, the hyperedges of $E_0,\ldots,E_{h-1}$ are no longer active, and the only active hyperedges are those of $E_h$, $E_{h+1}$, and $E_L$. The reduced hyperedge $\rh{c_L}{i}=c_0\cap c_L$ is disjoint from the other ones, which form a chain $\rh{c_{h+1}}{i}\subseteq \rh{c_h}{i}\subseteq \rh{e^*}{i}$ because the only assigned vertices of $c_{h+1}$ belong to $c_h$. A valid antichain contains at most one element of this chain and may or may not contain $\rh{c_L}{i}$, so there are at most $4\cdot 2=8$ valid antichains, and at most $3\cdot 2=6$ without $e^*$.}
+
+\crev{If $h=L-1$, the only active hyperedges are those of $E_{L-1}$ and $E_L$, with reduced hyperedges $\rh{c_L}{i}$ and the chain $\rh{c_{L-1}}{i}\subseteq \rh{e^*}{i}$. As before, there are at most $3\cdot 2=6$ valid antichains, and at most four without $e^*$. Lastly, if $h=L$, only the hyperedges of $E_L$ are active and their reduced hyperedges form the chain $\rh{c_L}{i}\subseteq \rh{e^*}{i}$, so there are at most three valid antichains.}
+
+\crev{Taken together, every layer has at most eight valid antichains, and at most six if no hyperedge has more than one private vertex. The result then follows from Lemma~\ref{lem:valid_antichains}.} \hfill$\square$
+\end{proof}
+
+\crev{Note that, for $L\ge 3$, the order in which the vertices of $c_0$ are considered does not affect the bounds of Proposition~\ref{prop:cycle}, since the largest number of valid antichains is attained while handling the groups $E_h$ with $1\le h<L-1$.}
+
+\crev{For a cycle hypergraph with hyperedges $c_0,\ldots,c_L$, the bags $\{c_L,c_h,v\}$ for the vertices $v$ that belong only to $c_h$ and $\{c_L,c_h,c_{h+1},v\}$ for $v\in c_h\cap c_{h+1}$ show that the incidence pathwidth is at most three, so Proposition~\ref{prop:vaw-incidence-pathwidth} gives $\operatorname{VAW}(G)\le 8$, which the analysis of valid antichains in Proposition~\ref{prop:cycle} improves to six. For thick cycle hypergraphs, in contrast, Proposition~\ref{prop:vaw-incidence-pathwidth} gives no useful bound because their incidence pathwidth grows with the size of the cores and groups, as we show next.}
+
+\crev{Proposition~\ref{prop:cycle} covers hypergraphs that are outside the classes for which polynomial-size extended formulations are known, namely, $\beta$-acyclic hypergraphs and hypergraphs of bounded incidence treewidth~\cite{capelliDelPiaDiGregorio2024kc}. Indeed, a thick cycle hypergraph with at least four groups is not $\beta$-acyclic, since choosing one hyperedge per group yields a $\beta$-cycle. Moreover, if a core has $p$ vertices and its group has $q$ hyperedges, the incidence graph contains the complete bipartite graph $K_{p,q}$, so the incidence treewidth is at least $\min\{p,q\}$ and grows with the size of the cores and groups, while the valid-antichain width remains at most eight.} \crev{We note that vertices that belong to the same set of hyperedges are twins in the incidence graph (e.g., the vertices of a core that belong to no other core). After contracting each class of twins into a single node, the incidence graph of a thick cycle hypergraph has bounded treewidth. This parameter is known as the modular incidence treewidth, and model counting for CNF formulas can be solved in polynomial time when it is bounded~\cite{paulusma2016modular}.}
+
+Example \ref{exa:bounded-compact-dds} illustrates the vertex order $\sigma$ defined for each hypergraph structure and the corresponding compact DD of bounded width. Also, we note that while  Proposition \ref{prop:cycle} proves that cycle hypergraphs allow a compact DD encoding of bounded size, it remains open whether $\beta$-acyclic hypergraph classes admit polynomial-size compact DDs under suitable orders. This question is distinct from the known knowledge-compilation result that bounded incidence treewidth yields a polynomial-size \crev{DNNF} representation and polynomial-size extended formulations for BPO \cite{capelliDelPiaDiGregorio2024kc}. As shown in \crev{Section~\ref{subsec:vaw_treewidth_relation}}, incidence-treewidth arguments do not directly carry over to our compact DD construction.
+
+
+\begin{example}\label{exa:bounded-compact-dds}
+Figure~\ref{fig:dd-structures} depicts the vertex orders of Propositions~\ref{prop:flower} and~\ref{prop:cycle} and the resulting bounded-width compact DDs. Figure~\ref{fig:dd-structures}(a) illustrates the two hypergraphs: on top a flower with center $e_0=\{v_1,v_3,v_5\}$ and petals $e_1=\{v_1,v_2\}$ and $e_2=\{v_3,v_4\}$, and on bottom a cycle with hyperedges $e_0=\{v_1,v_2,v_3\}$, $e_1=\{v_2,v_4\}$, $e_2=\{v_4,v_5\}$, and $e_3=\{v_3,v_5\}$. Note that vertices are numbered according to the vertex order of each DD. In both cases, the  compact DD width is bounded and slightly smaller than the worst-case scenario proved in the corresponding propositions. 
+\end{example}
+
+\begin{figure}[t]
+    \centering
+    \begin{minipage}[b]{0.20\linewidth}\centering
+        \resizebox{\linewidth}{!}{\input{Figures/examples/flower-hypergraph.tex}}\\
+        \resizebox{\linewidth}{!}{\input{Figures/examples/cycle-hypergraph.tex}}\\
+        [2pt]
+        {\small (a) Hypergraphs}
+    \end{minipage}\hfill
+    \begin{minipage}[b]{0.30\linewidth}\centering
+        \resizebox{\linewidth}{!}{\input{Figures/examples/flower-dd.tex}}\\[3pt]
+        {\small (b) Flower DD}
+    \end{minipage}\hfill
+    \begin{minipage}[b]{0.40\linewidth}\centering
+        \resizebox{\linewidth}{!}{\input{Figures/examples/cycle-dd.tex}}\\[3pt]
+        {\small (c) Cycle DD}
+    \end{minipage}
+    \caption{Bounded-width compact DDs for a flower and a cycle hypergraph, described in
+    Example~\ref{exa:bounded-compact-dds}: (a) the flower and cycle hypergraphs, (b) the
+    flower DD of width $3$, and (c) the cycle DD of width $4$.}
+    \label{fig:dd-structures}
+\end{figure}
+
+% \subsection{Worst-case size}
+% \label{subsec:compact_bdd_worst_case}
+
+% The complete hypergraph shows that exponential worst-case size is unavoidable. Let
+% $K_n^{\mathrm{full}}$ be the hypergraph on $n$ vertices containing every hyperedge of
+% cardinality at least two. For any order and any layer $i<n$, every nonempty subset of
+% $U_i$ appears as a reduced active hyperedge: if $R\subseteq U_i$ is nonempty, then
+% $R\cup\{v\}$ is a hyperedge for any unassigned vertex $v$.
+
+% The valid antichains at layer $i$ are exactly
+% \[
+% \emptyset
+% \quad\text{and}\quad
+% \{R\}\ \text{ for each nonempty } R\subseteq U_i.
+% \]
+% Indeed, if a valid antichain has union $X$, then $X$ itself is a reduced active
+% hyperedge and must be contained in one of the antichain members, forcing that member to
+% equal $X$. Therefore
+% \[
+% |\operatorname{VA}_i(\sigma)|
+% =
+% 1+(2^{|U_i|}-1)
+% =
+% 2^{|U_i|}.
+% \]
+% The maximum width is $2^{n-1}$, and the number of internal nonterminal nodes is
+% \[
+% \sum_{i=0}^{n-1} 2^i = 2^n-1.
+% \]
+% Thus the compact construction does not avoid the exponential worst case in general.
+

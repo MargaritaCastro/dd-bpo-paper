@@ -156,7 +156,7 @@ Beyond Hand-Derived Inequalities: Decision Diagrams for Cut Generation in Binary
 % literature cuts, fixed-support DD cuts, expanded-support DD cuts, and partition-based
 % DD cuts on LABS and VISION instances under matched root-LP and branch-and-bound runs.
 
-We study cutting-plane generation for binary polynomial optimization (BPO), whose feasible region is the multilinear set of a hypergraph. Strong inequalities for this set---such as \crev{2-links}, flowers, and odd $\beta$-cycles---are classically \crev{derived by hand, each for a fixed support pattern}. Instead, we propose a decision-diagram (DD) approach: for any chosen support, it separates a facet-defining cut in the local multilinear polytope and lifts it back to the original problem. We utilize a novel compact DD encoding based on a recursive formulation that represents only the vertex variables and implicitly encodes the hyperedge variables inside the state representation. From this DD encoding, we also obtain: (i) an extended formulation of the multilinear polytope, (ii) a width characterization via valid antichains that uncovers a new polynomially solvable class of hypergraphs, and (iii) a certificate for the facetness of the generated cuts. We explore three different support strategies for cut generation that reuse, expand, or partition local structures into section hypergraphs. Our empirical results show that our DD-based methodologies achieve a larger gap closure at the root node with fewer cuts than existing procedures and, in turn, markedly accelerate branch-and-bound procedures. 
+We study cutting-plane generation for binary polynomial optimization (BPO), whose feasible region is the multilinear set of a hypergraph. Strong inequalities for this set---such as \crev{2-links}, flowers, and odd $\beta$-cycles---are classically \crev{derived by hand, each for a fixed support pattern}. Instead, we propose a decision-diagram (DD) approach: for any chosen support, it separates a facet-defining cut in the local multilinear polytope and lifts it back to the original problem. We utilize a novel compact DD encoding based on a recursive formulation that represents only the vertex variables and implicitly encodes the hyperedge variables inside the state representation. From this DD encoding, we also obtain: (i) an extended formulation of the multilinear polytope, (ii) \crev{a characterization of the DD width via valid antichains that identifies when the DD has polynomial size}, and (iii) a certificate for the facetness of the generated cuts. We explore three different support strategies for cut generation that reuse, expand, or partition local structures into section hypergraphs. Our empirical results show that our DD-based methodologies achieve a larger gap closure at the root node with fewer cuts than existing procedures and, in turn, markedly accelerate branch-and-bound procedures. 
 
 \keywords{binary polynomial optimization \and decision diagrams \and cutting planes %\and hypergraphs %\and support expansion
 }
@@ -166,7 +166,9 @@ We study cutting-plane generation for binary polynomial optimization (BPO), whos
 \input{sections/01_introduction}
 \input{sections/02_bpo_and_structures}
 \input{sections/03_dds_for_bpo}
-\input{sections/04_dd_size_and_structures}
+% Section 4, previous structure (kept to go back if needed):
+% \input{sections/04_dd_size_and_structures}
+\input{sections/04_dd_size_and_structures_v2}
 \input{sections/05_dd_based_separation_fixed_support}
 \input{sections/06_support_expansion}
 \input{sections/07_dimension_facet_audit}

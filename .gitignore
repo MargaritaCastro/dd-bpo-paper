@@ -3,6 +3,8 @@
 *.log
 *.out
 *.synctex.gz
+*.bbl
+*.blg
 response-letter/main.pdf
 paper-revision1/main.pdf
 _preview/

@@ -92,7 +92,7 @@ making the node count polynomial. Note that if $q(|V|,|E|) = q \in \mathbb{R}^+$
 \subsection{Small exact DDs for literature structures}
 \label{subsec:small_bdds_literature}
 
-We now show that there exist well-known hypergraph structures with a bounded compact DD encoding. We use the previously introduced valid antichain characterization to find appropriate vertex orders that satisfy the conditions in Theorem \ref{thm:vaw_polynomial_bdd}. Specifically, we show that flowers and cycles have this property, as stated in Propositions \ref{prop:flower} and \ref{prop:cycle}, respectively. We focus on these two structures since flower~\cite{delPiaKhajavirad2018acyclic} and  $\beta$-cycle~\cite{delPiaDiGregorio2021chvatal,delPiaWalter2024simple} inequalities are \crev{defined on exactly these structures, which makes them natural supports for} our DD-based cutting plane approach. In what follows, a cycle hypergraph is one whose hyperedges can be ordered cyclically so that each hyperedge intersects only its two cyclic neighbors.
+We now show that there exist well-known hypergraph structures with a bounded compact DD encoding. We use the previously introduced valid antichain characterization to find appropriate vertex orders that satisfy the conditions in Theorem \ref{thm:vaw_polynomial_bdd}. Specifically, we show that flowers and cycles have this property, as stated in Propositions \ref{prop:flower} and \ref{prop:cycle}, respectively. We focus on these two structures since flower~\cite{delPiaKhajavirad2018acyclic} and  $\beta$-cycle~\cite{delPiaDiGregorio2021chvatal,delPiaWalter2024simple} inequalities are \crev{defined on exactly these structures, which makes them natural supports for} our DD-based cutting plane approach. In what follows, a cycle hypergraph is one whose hyperedges can be ordered cyclically so that each hyperedge intersects only its two cyclic neighbors. \crev{We also consider the following generalization. A \emph{thick cycle hypergraph} is obtained from a cycle hypergraph with hyperedges $c_0,\ldots,c_L$, which we call \emph{cores}, by replacing each core $c_h$ with a nonempty group $E_h$ of hyperedges of the form $c_h\cup P$, where the sets $P$ of a group are pairwise disjoint sets of new vertices, which we call the \emph{private} vertices of the hyperedge (at most one of these sets is empty). Thus, two hyperedges of the same group intersect exactly in their core, and two hyperedges of different groups intersect only if their cores are cyclic neighbors. A cycle hypergraph is a thick cycle hypergraph in which every group has a single hyperedge.}
 
 %The compact DD can nevertheless stay small on some of the same structures that support known BPO inequalities. The valid-antichain characterization makes this visible through appropriate vertex orders.
 
@@ -125,6 +125,28 @@ $\{\emptyset,\
 \end{proof}
 
 \begin{proposition}\label{prop:cycle}
+\crev{Let $G=(V,E)$ be a thick cycle hypergraph. Then, $\operatorname{VAW}(G)\le 8$. Moreover, $\operatorname{VAW}(G)\le 6$ if every hyperedge has at most one private vertex and, in particular, if $G$ is a cycle hypergraph.}
+\end{proposition}
+
+\begin{proof}
+\crev{Label the cores $c_0,c_1,\ldots,c_L$ by walking around the cycle from an arbitrary core $c_0$, so that $c_1$ and $c_L$ are the two cyclic neighbors of $c_0$ and $c_{L-1}$ is adjacent to $c_L$. The vertex order $\sigma$ handles the groups one at a time. For $h=0,1,\ldots,L$, it first considers all not-yet-assigned vertices of the core $c_h$ and then the private vertices of the hyperedges in $E_h$, one hyperedge after the other. Ties are broken arbitrarily.}
+
+\crev{We now characterize the reduced hyperedges after assigning $U_i$, for any $i$. With a slight abuse of notation, let $\rh{c_h}{i}=c_h\cap U_i$. Since the private vertices of a hyperedge are assigned consecutively and only after its core is complete, at most one active hyperedge has some of its private vertices assigned. We denote it by $e^*$ when it exists, and note that it never exists if every hyperedge has at most one private vertex. Every other active hyperedge $e\in E_h$ satisfies $\rh{e}{i}=\rh{c_h}{i}$, while $\rh{e^*}{i}\supsetneq \rh{c_h}{i}=c_h$ if $e^*\in E_h$. Hence, each group contributes at most one reduced hyperedge other than $\rh{e^*}{i}$. We bound the number of valid antichains according to the group $E_h$ that $\sigma$ is handling.}
+
+\crev{If $h=0$, the only active hyperedges are those of $E_0$, $E_1$, and $E_L$, and $\rh{c_1}{i}\subseteq \rh{c_0}{i}$ and $\rh{c_L}{i}\subseteq \rh{c_0}{i}$ because every assigned vertex of $c_1$ or $c_L$ belongs to $c_0$. Thus, the possible valid antichains are $\emptyset$, $\{\rh{c_1}{i}\}$, $\{\rh{c_L}{i}\}$, $\{\rh{c_1}{i},\rh{c_L}{i}\}$, $\{\rh{c_0}{i}\}$, and $\{\rh{e^*}{i}\}$, that is, at most six, and at most five without $e^*$.}
+
+\crev{If $1\le h<L-1$, the hyperedges of $E_0,\ldots,E_{h-1}$ are no longer active, and the only active hyperedges are those of $E_h$, $E_{h+1}$, and $E_L$. The reduced hyperedge $\rh{c_L}{i}=c_0\cap c_L$ is disjoint from the other ones, which form a chain $\rh{c_{h+1}}{i}\subseteq \rh{c_h}{i}\subseteq \rh{e^*}{i}$ because the only assigned vertices of $c_{h+1}$ belong to $c_h$. A valid antichain contains at most one element of this chain and may or may not contain $\rh{c_L}{i}$, so there are at most $4\cdot 2=8$ valid antichains, and at most $3\cdot 2=6$ without $e^*$.}
+
+\crev{If $h=L-1$, the only active hyperedges are those of $E_{L-1}$ and $E_L$, with reduced hyperedges $\rh{c_L}{i}$ and the chain $\rh{c_{L-1}}{i}\subseteq \rh{e^*}{i}$. As before, there are at most $3\cdot 2=6$ valid antichains, and at most four without $e^*$. Lastly, if $h=L$, only the hyperedges of $E_L$ are active and their reduced hyperedges form the chain $\rh{c_L}{i}\subseteq \rh{e^*}{i}$, so there are at most three valid antichains.}
+
+\crev{Taken together, every layer has at most eight valid antichains, and at most six if no hyperedge has more than one private vertex. The result then follows from Lemma~\ref{lem:valid_antichains}.} \hfill$\square$
+\end{proof}
+
+\crev{Proposition~\ref{prop:cycle} covers hypergraphs that are outside the classes for which polynomial-size extended formulations are known, namely, $\beta$-acyclic hypergraphs and hypergraphs of bounded incidence treewidth~\cite{capelliDelPiaDiGregorio2024kc}. Indeed, a thick cycle hypergraph with at least four groups is not $\beta$-acyclic, since choosing one hyperedge per group yields a $\beta$-cycle. Moreover, if a core has $p$ vertices and its group has $q$ hyperedges, the incidence graph contains the complete bipartite graph $K_{p,q}$, so the incidence treewidth is at least $\min\{p,q\}$ and grows with the size of the cores and groups, while the valid-antichain width remains at most eight.}
+
+% OLD PROPOSITION 2 (kept in red for comparison; remove after review).
+{\color{red}
+\begin{proposition}\label{prop:cycle-old}
 Let $G=(V,E)$ be a \crev{cycle hypergraph}. Then, $\operatorname{VAW}(G)\le 6$.
 \end{proposition}
 
@@ -145,6 +167,7 @@ and $e_L$. If they are incomparable, the set of possible valid antichains are $\
 Taken together, the three cases imply that every layer has at most six valid antichains. By Lemma~\ref{lem:valid_antichains}, the compact DD constructed from this order has width at most $6$, hence $\operatorname{VAW}(G)\le 6$.
 \hfill$\square$
 \end{proof}
+}
 
 Example \ref{exa:bounded-compact-dds} illustrates the vertex order $\sigma$ defined for each hypergraph structure and the corresponding compact DD of bounded width. Also, we note that while  Proposition \ref{prop:cycle} proves that cycle hypergraphs allow a compact DD encoding of bounded size, it remains open whether $\beta$-acyclic hypergraph classes admit polynomial-size compact DDs under suitable orders. This question is distinct from the known knowledge-compilation result that bounded incidence treewidth yields a polynomial-size \crev{DNNF} representation and polynomial-size extended formulations for BPO \cite{capelliDelPiaDiGregorio2024kc}. As shown in the following subsection, incidence-treewidth arguments do not directly carry over to our compact DD construction.
 
