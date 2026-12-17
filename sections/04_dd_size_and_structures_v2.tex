@@ -2,9 +2,9 @@
 \section{DD size and special structures}
 \label{sec:bdd_size_structures}
 
-This section analyzes the DD size and uncovers special structures for which its size remains bounded. In what follows, we use the width of a DD $B=(N,A)$ to measure its size. Specifically, the width of layer $N_i$ for any $i \in \{1,\ldots,\crev{n+1}\}$ is the number of nodes in such layer (i.e., $|N_i|$), and the width of $B$ is the maximum width over all layers, that is,  $\max_{i \in \{1,\ldots,\crev{n+1}\}} |N_i|$. 
+This section analyzes the DD size and \crev{identifies special structures whose} size remains bounded. In what follows, we use the width of a DD $B=(N,A)$ to measure its size. Specifically, the width of layer $N_i$ for any $i \in \{1,\ldots,\crev{n+1}\}$ is the number of nodes in such layer (i.e., $|N_i|$), and the width of $B$ is the maximum width over all layers, that is,  $\max_{i \in \{1,\ldots,\crev{n+1}\}} |N_i|$. 
 
-While the compact DD encoding presented in Section~\ref{sec:dds_for_bpo} gives us an extended formulation for BPO, it is exponential in size for general BPO instances, and thus, impractical. Indeed, since the DD nodes correspond to states that store subsets of hyperedges and we have at most $n = |V|$ binary variables, their width is, in the worst case, $O(2^{n-1})$. Nonetheless, we can identify structural conditions under which the DD size remains small, and, as shown in Section \ref{sec:dd_separation}, construct strong valid inequalities for these structures. In what follows, we use the set of compatible active hyperedges in a layer to characterize \crev{the number of nodes in each layer, and hence the DD width}. \crev{Specifically, Section~\ref{subsec:states_valid_antichains} characterizes the DD width through valid antichains, Section~\ref{subsec:vaw_treewidth_relation} relates this characterization to classical width parameters of the hypergraph, and Section~\ref{subsec:small_bdds_literature} studies the hypergraph structures that support well-known BPO inequalities.}
+While the compact DD encoding presented in Section~\ref{sec:dds_for_bpo} gives us an extended formulation for BPO, it is exponential in size for general BPO instances, and thus, impractical. Indeed, since the DD nodes correspond to states that store subsets of hyperedges and we have at most $n = |V|$ binary variables, their width is \crev{at most} $O(2^{n-1})$. Nonetheless, we can identify structural conditions under which the DD size remains small, and, as shown in Section \ref{sec:dd_separation}, construct strong valid inequalities for these structures. In what follows, we use the set of compatible active hyperedges in a layer to characterize \crev{the number of nodes in each layer, and hence the DD width}. \crev{Specifically, Section~\ref{subsec:states_valid_antichains} characterizes the DD width through valid antichains, Section~\ref{subsec:vaw_treewidth_relation} relates this characterization to classical width parameters of hypergraphs, and Section~\ref{subsec:small_bdds_literature} studies the hypergraph structures that support well-known BPO inequalities.}
 
 
 \subsection{Valid antichains and compact DD width}
@@ -55,7 +55,7 @@ $
 s_i(\C)=
 \{e\in\A_i :
 \rh{e}{i}\subseteq \rh{e'}{i} \text{ for some } \rh{e'}{i}\in\C\}
-$\crev{, and its set of compatible reduced hyperedges is
+$\crev{. Its set of compatible reduced hyperedges is
 $
 I(s_i(\C))=\{\rh{e}{i}\in\rh{E}{i} : \rh{e}{i}\subseteq \rh{e'}{i} \text{ for some } \rh{e'}{i}\in\C\},
 $
@@ -72,7 +72,7 @@ $(\rh{E}{i},\subseteq)$ \crev{for $U_i$} under order $\sigma$. By Lemma~\ref{lem
 
 \begin{proposition}
 \label{thm:vaw_polynomial_bdd}
-\crev{For every hypergraph $G=(V,E)$ and vertex order $\sigma$, the compact DD under $\sigma$ has at most $|V|\,W(\sigma)$ non-terminal nodes and $2|V|\,W(\sigma)$ arcs.}
+\crev{For every hypergraph $G=(V,E)$ and vertex order $\sigma$, the compact DD encoding under $\sigma$ has at most $|V|\,W(\sigma)$ non-terminal nodes and $2|V|\,W(\sigma)$ arcs.}
 \end{proposition}
 
 \begin{proof}
@@ -85,7 +85,8 @@ $|\operatorname{VA}_{i-1}(\sigma)|$ reachable states, for each $i\in \{1,\ldots,
 \crev{The bound on the number of arcs follows because each non-terminal node has at most two outgoing arcs.} \hfill$\square$
 \end{proof}
 
-\crev{Thus, the compact DD has polynomial size whenever $W(\sigma)$ is bounded by a polynomial in $|V|$ and $|E|$, and it has $O(|V|)$ nodes and arcs whenever $W(\sigma)$ is bounded by a constant. In these cases, the extended formulation \eqref{model:bpo-extended-dd} also has polynomial size, and the corresponding BPO instances can be solved in polynomial time provided that the order $\sigma$ is given. Note that Proposition~\ref{thm:vaw_polynomial_bdd} concerns our compact DD encoding and not every DD representation of $\SG$. Sections~\ref{subsec:vaw_treewidth_relation} and~\ref{subsec:small_bdds_literature} identify hypergraphs for which such orders exist and can be built explicitly.}
+\crev{Thus, the compact DD has polynomial size whenever $W(\sigma)$ is bounded by a polynomial in $|V|$ and $|E|$, and it has $O(|V|)$ nodes and arcs whenever $W(\sigma)$ is bounded by a constant. In these cases, the extended formulation \eqref{model:bpo-extended-dd} also has polynomial size, and the corresponding BPO instances can be solved in polynomial time provided that the order $\sigma$ is given. Sections~\ref{subsec:vaw_treewidth_relation} and~\ref{subsec:small_bdds_literature} identify hypergraphs for which such orders exist and can be built explicitly.
+}
 
 
 \subsection{Valid-antichain width and classical width parameters}
@@ -93,7 +94,9 @@ $|\operatorname{VA}_{i-1}(\sigma)|$ reachable states, for each $i\in \{1,\ldots,
 
 \crev{We now relate the valid-antichain width to classical width parameters of the hypergraph. We first show that the pathwidth of two graphs associated with the hypergraph, as well as its bandwidth, bound the valid-antichain width from above (Propositions~\ref{prop:vaw-cooccurrence} and~\ref{prop:vaw-incidence-pathwidth}). We then show that these conditions are sufficient but not necessary, and that the valid-antichain width is incomparable with the incidence treewidth used to build polynomial-size extended formulations for BPO from a DNNF representation~\cite{capelliDelPiaDiGregorio2024kc} (Proposition~\ref{prop:va-vs-treewidth}).}
 
+\mpca{For Claude: I prefer to have the definitions close to where we use them. This paragraph defines everything that we need in this section, but many things are not needed in the first proposition or corollary. Move them just before they are needed. }
 \crev{We start with the graphs and parameters used in this section, and refer the reader to~\cite{bodlaender1998arboretum,diestel2017graph} for further details. Given a hypergraph $G=(V,E)$, its \emph{co-occurrence graph} $G^{\mathrm{co}}$ has vertex set $V$ and an edge between two vertices if they belong to a common hyperedge~\cite{clausen2024solving}. Its \emph{incidence graph} $G^{\mathrm{inc}}$ is the bipartite graph with node set $V\cup E$ and an edge between $v\in V$ and $e\in E$ if $v\in e$. A \emph{path decomposition} of a graph is a sequence $X_1,\ldots,X_r$ of subsets of its nodes, called bags, such that (i) every node belongs to some bag, (ii) the two endpoints of every edge belong to a common bag, and (iii) the bags that contain any given node are consecutive in the sequence. Its width is $\max_{t\in\{1,\ldots,r\}}|X_t|-1$, and the \emph{pathwidth} $\operatorname{pw}(\cdot)$ of a graph is the minimum width over all its path decompositions (i.e., a number that shows how close the graph is to being a path). Tree decompositions and the treewidth $\operatorname{tw}(\cdot)$ are defined analogously with the bags arranged in a tree instead of a sequence, so the treewidth of a graph is at most its pathwidth. Lastly, we refer to $\operatorname{ipw}(G)=\operatorname{pw}(G^{\mathrm{inc}})$ and $\operatorname{itw}(G)=\operatorname{tw}(G^{\mathrm{inc}})$ as the \emph{incidence pathwidth} and the \emph{incidence treewidth} of $G$, respectively.}
+
 
 \crev{Our first result uses the co-occurrence graph. For a hypergraph $G=(V,E)$ and an order $\sigma=(v_1,\ldots,v_n)$ with $U_i=\{v_1,\ldots,v_i\}$ defined as in Section~\ref{subsec:compact_DD_bpo}, let
 $b_i(\sigma)=\left|\{v\in U_i : \exists\, e\in E \text{ with } v\in e \text{ and } e\nsubseteq U_i\}\right|$
@@ -107,7 +110,7 @@ be the number of \emph{boundary} vertices at $U_i$, that is, the assigned vertic
 \crev{Fix $i\in\{0,\ldots,n-1\}$ and let $S_i=\bigcup_{e\in\A_i}\rh{e}{i}$ be the set of boundary vertices at $U_i$, so $|S_i|=b_i(\sigma)$. Consider a valid antichain $\C$ of $(\rh{E}{i},\subseteq)$. By definition, $X(\C)\subseteq S_i$. Moreover, $\C$ is determined by $X(\C)$: by validity, the reduced hyperedges contained in $X(\C)$ are exactly those contained in some member of $\C$, and since the members of $\C$ are pairwise incomparable, $\C$ is the set of maximal elements among them. Hence, the valid antichains are in one-to-one correspondence with a family of subsets of $S_i$, and $|\operatorname{VA}_i(\sigma)|\le 2^{b_i(\sigma)}$. Taking the maximum over $i$ gives $W(\sigma)\le 2^{\operatorname{vs}_\sigma(G^{\mathrm{co}})}$, and minimizing over $\sigma$ together with the identity $\operatorname{vs}(G^{\mathrm{co}})=\operatorname{pw}(G^{\mathrm{co}})$~\cite{kinnersley1992pathwidth} gives the second statement.} \hfill$\square$
 \end{proof}
 
-\crev{The bound of Proposition~\ref{prop:vaw-cooccurrence} is tight for ordinary graphs (i.e., rank-two hypergraphs), for which the co-occurrence graph is the graph itself.}
+\crev{Corollary \ref{cor:vaw-pathwidth} shows that the bound of Proposition~\ref{prop:vaw-cooccurrence} is tight for ordinary graphs (i.e., rank-two hypergraphs), for which the co-occurrence graph is the graph itself.}
 
 \begin{corollary}\label{cor:vaw-pathwidth}
 For every ordinary graph $G=(V,E)$, $\operatorname{VAW}(G)=2^{\operatorname{vs}(G)}=2^{\operatorname{pw}(G)}$.
@@ -117,7 +120,7 @@ For every ordinary graph $G=(V,E)$, $\operatorname{VAW}(G)=2^{\operatorname{vs}(
 Fix an order $\sigma$. \crev{For every $i$}, each active edge has exactly one endpoint in $U_i$ and one outside, so every reduced active edge is a singleton $\{v\}$ with $v$ a boundary vertex, and these singletons are pairwise incomparable. Hence every subset of the $b_i(\sigma)$ boundary singletons is a valid antichain, giving $|\operatorname{VA}_i(\sigma)|=2^{b_i(\sigma)}$. Since $x\mapsto 2^x$ is increasing, $W(\sigma)=\max_i 2^{b_i(\sigma)}=2^{\operatorname{vs}_\sigma(G)}$, and minimizing over $\sigma$ yields $\operatorname{VAW}(G)=2^{\operatorname{vs}(G)}$. The identity $\operatorname{vs}(G)=\operatorname{pw}(G)$~\cite{kinnersley1992pathwidth} gives the last equality. \hfill$\square$
 \end{proof}
 
-\crev{A second consequence of Proposition~\ref{prop:vaw-cooccurrence} concerns the bandwidth, a parameter that has been used in the DD literature to explain the size of a DD through the constraint matrix of the problem~\cite{bergman2016decision}. In our setting, the bandwidth of $G$ under an order $\sigma$ is the largest distance in $\sigma$ between two vertices that share a hyperedge, that is, $\operatorname{bw}_\sigma(G)=\max\{|j-k| : v_j,v_k\in e \text{ for some } e\in E\}$, and the bandwidth of $G$ is $\operatorname{bw}(G)=\min_\sigma\operatorname{bw}_\sigma(G)$.}
+\crev{A second consequence of Proposition~\ref{prop:vaw-cooccurrence} concerns the bandwidth, a parameter that has been used in the DD literature to explain the size of a DD through the constraint matrix of the problem~\cite{bergman2016decision}. In our setting, the bandwidth of $G$ under an order $\sigma$ is the largest distance in $\sigma$ between two vertices that share a hyperedge, that is, $\operatorname{bw}_\sigma(G)=\max\{|j-k| : v_j,v_k\in e \text{ for some } e\in E\}$, and the bandwidth of $G$ is $\operatorname{bw}(G)=\min_\sigma\operatorname{bw}_\sigma(G)$. The following Corollary shows the connection between the bandwidth and our valid anti-chain caracterization.}
 
 \begin{corollary}\label{cor:vaw-bandwidth}
 \crev{For every hypergraph $G=(V,E)$ and vertex order $\sigma$, $W(\sigma)\le 2^{\operatorname{bw}_\sigma(G)}$. Consequently, $\operatorname{VAW}(G)\le 2^{\operatorname{bw}(G)}$.}
@@ -128,6 +131,8 @@ Fix an order $\sigma$. \crev{For every $i$}, each active edge has exactly one en
 \end{proof}
 
 \crev{The second statement of Corollary~\ref{cor:vaw-bandwidth} also follows from the fact that the pathwidth of a graph is at most its bandwidth~\cite{bodlaender1998arboretum}. Moreover, Corollary~\ref{cor:vaw-bandwidth} relates our encoding to the DP model of Clausen et al.~\cite{clausen2024solving} discussed in Section~\ref{subsec:compact_DD_bpo}. An instance in which every monomial fits in a window of $w$ consecutive variables has bandwidth at most $w-1$, and their DP has $2^{w-1}$ states per stage. Thus, the compact DD is never wider than their state space. Note, however, that bounded bandwidth and bounded pathwidth of the co-occurrence graph are restrictive conditions for BPO because every hyperedge is a clique of $G^{\mathrm{co}}$, so both parameters are at least $|e|-1$ for every $e\in E$. The incidence graph avoids this issue.}
+
+
 
 \begin{proposition}\label{prop:vaw-incidence-pathwidth}
 \crev{For every hypergraph $G=(V,E)$, $\operatorname{VAW}(G)\le 2^{\operatorname{ipw}(G)}$.}
