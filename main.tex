@@ -170,7 +170,7 @@ TODO
 }
 
 \cresponse{
-We agree. The proof of Proposition~1 now reads ``order the (remaining) vertices of $e_0\setminus\bigcup_{j=1}^m e_j$ arbitrarily''.
+We thank the reviewer for this comment. This sentence is no longer in the paper, because the proof of the result for flowers (now Proposition~5) was replaced by a shorter argument based on the incidence pathwidth.
 }
 
 \ccomment{
@@ -178,7 +178,7 @@ We agree. The proof of Proposition~1 now reads ``order the (remaining) vertices 
 }
 
 \cresponse{
-Corrected. The sentence now reads ``We now show that the converse also fails''.
+Corrected. The sentence, now in the proof of Proposition~4 in Section~4.2, reads ``We now show that the converse also fails''.
 }
 
 \ccomment{
@@ -378,7 +378,8 @@ We thank the reviewer for this comment. Section~3.2 now ends with a paragraph th
 }
 
 \cresponse{
-TODO
+We agree with the reviewer. Theorem~1 is now Proposition~1 in Section~4.1, and it only bounds the size of the compact DD in terms of the valid-antichain width of a given vertex order. The new version no longer claims a new polynomially solvable class in the abstract, the introduction, and the conclusions. Section~4.2 now discusses the vertex order: finding an order of minimum width is NP-hard, and our results give the orders explicitly. Section~4.2 also states that both families of Proposition~4 (previously Proposition~3) are acyclic. Lastly, Proposition~6 in Section~4.3 introduces thick cycle hypergraphs, a family with valid-antichain width at most eight that is not $\beta$-acyclic and has unbounded incidence treewidth.
+\todomc{Confirm the proposition numbers after compiling the new Section~4.}
 }
 
 \ccomment{
@@ -399,7 +400,8 @@ TODO
 }
 
 \cresponse{
-TODO
+We thank the reviewer for this suggestion. Proposition~5 in Section~4.3 now covers flowers whose petals overlap outside the center. It shows that the valid-antichain width is at most $2^{\operatorname{ipw}(G_T)+1}$, where $\operatorname{ipw}(G_T)$ is the incidence pathwidth of the hypergraph of the petals. The bound is four when the petals are pairwise disjoint, as in the flowers of Del Pia and Khajavirad (2018), and eight when only consecutive petals intersect. The new proof does not use the condition that the intersections of the petals with the center are pairwise disjoint, and Section~4.3 now states that the bound also holds when this condition is relaxed.
+\todomc{Confirm the proposition numbers after compiling the new Section~4.}
 }
 
 \ccomment{
@@ -407,7 +409,7 @@ TODO
 }
 
 \cresponse{
-TODO
+We agree that this was not clear. Section~4.3 now states that our results concern flowers, as defined in Section~2, and cycle hypergraphs, and it relates the latter to $\beta$-cycles: the hyperedges of a cycle hypergraph with at least four hyperedges form a $\beta$-cycle in which nonconsecutive hyperedges are disjoint, whereas general $\beta$-cycles, whose nonconsecutive hyperedges may intersect, are not covered by our results. We also corrected the definition of $\beta$-cycle in Section~2, which required nonconsecutive hyperedges to be disjoint. Lastly, Proposition~6 extends the result for cycle hypergraphs to thick cycle hypergraphs, a new family defined in Section~4.3.
 }
 
 \ccomment{
@@ -415,7 +417,8 @@ TODO
 }
 
 \cresponse{
-TODO
+We thank the reviewer for this comment. Section~4.2 now defines the two graphs that we associate with a hypergraph $G$, namely, the co-occurrence graph $G^{\mathrm{co}}$ (two vertices are adjacent if they share a hyperedge) and the incidence graph $G^{\mathrm{inc}}$, and it states for each result which graph is meant. Proposition~2 bounds the valid-antichain width by $2^{\operatorname{pw}(G^{\mathrm{co}})}$, with equality for ordinary graphs (Corollary~1), and Proposition~3 bounds it by $2^{\operatorname{ipw}(G)}$, where $\operatorname{ipw}(G)$ is the pathwidth of the incidence graph. We do not use the intersection graph. Section~4.2 also states the relations between these parameters: the incidence treewidth is at most the incidence pathwidth, and $\operatorname{ipw}(G)\le\operatorname{pw}(G^{\mathrm{co}})+1$. Thus, hypergraphs with bounded incidence pathwidth have bounded incidence treewidth and bounded valid-antichain width, while Proposition~4 shows that the valid-antichain width and the incidence treewidth are incomparable in general.
+\todomc{Confirm the proposition numbers after compiling the new Section~4.}
 }
 
 \ccomment{
@@ -714,10 +717,10 @@ We thank the reviewer for these comments and address them in order.
 \item (p.~2, l.~48--49.) \todomc{TODO (Phase 2).}
 \item (p.~3, l.~33--40.) \todomc{TODO: revise after the new experiments (see our response to Comment R2.4).}
 \item (p.~8, l.~46--47.) We agree. The sentence now says that valid antichains characterize the number of nodes in each layer, and hence the DD width.
-\item (Layer indexing.) We corrected the indexing in Section~4.1. The sets $[E]_i$ (previously $\mathcal R_i$), the valid antichains and Lemma~1 now refer to the assignment of $U_i$, whose nodes form layer $N_{i+1}$, which matches the proof of Theorem~1.
-\item (p.~11, l.~41--42.) The proof of Proposition~1 now names the two states, $\emptyset$ and $\{[e_0]_i\}$.
-\item (p.~12, l.~5--7.) \todomc{TODO (Phase 4).}
-\item (p.~14, Proposition~3.) \todomc{TODO (Phase 2).}
+\item (Layer indexing.) We corrected the indexing in Section~4.1. The sets $[E]_i$ (previously $\mathcal R_i$), the valid antichains and Lemma~1 now refer to the assignment of $U_i$, whose nodes form layer $N_{i+1}$, which matches the proof of Proposition~1 (previously Theorem~1).
+\item (p.~11, l.~41--42.) This sentence is no longer in the paper, because the proof of the result for flowers (now Proposition~5) was replaced by a shorter argument based on the incidence pathwidth.
+\item (p.~12, l.~5--7.) We checked this order and it does not improve the bound. The largest number of valid antichains is attained while the order handles the hyperedges after $e_0$, so the order of the vertices within $e_0$ has no effect. Section~4.3 now states this after the proof of Proposition~6 (previously Proposition~2).
+\item (p.~14, Proposition~3.) We agree. The proof of Proposition~4 (previously Proposition~3) now states that the incidence graph contains $K_{p,q}$, so the incidence treewidth is at least $\min\{p,q\}$ and is unbounded as both $p$ and $q$ grow. Section~4.2 also notes that both families are acyclic.
 \item (p.~16, l.~40--42.) Done. Section~6 now uses the line graph (intersection graph) of $G$.
 \item (Algorithm~3, ``Exact DD''.) Section~3 now states that all DDs in the paper are exact unless stated otherwise, as opposed to relaxed DDs, and we removed the qualifier from Algorithm~3.
 \item (p.~21, l.~4--15.) \todomc{TODO (Phase 4).}
@@ -772,7 +775,7 @@ We thank the reviewer for the careful reading. We made all the corrections liste
 \item (p.~9, l.~39--45.) We rephrased the explanation after the definition of valid antichains.
 \item (p.~10, l.~26.) The sentence now reads ``we do not use valid antichains to compute the DD width in practice''.
 \item (p.~10, l.~34--35.) Done.
-\item (p.~10, l.~45--48.) The proof of Theorem~1 now uses $|V|$ only.
+\item (p.~10, l.~45--48.) The proof of Proposition~1 (previously Theorem~1) now uses $|V|$ only.
 \item (p.~11, l.~14--15.) The sentence now says that these inequalities are defined on exactly these structures, and ``also'' was removed.
 \item (p.~11, l.~18--19.) Section~2 now denotes the center by $e_0$ and the petals by $T=\{e_1,\ldots,e_m\}$, as in Section~4.
 \item (p.~11, l.~32--33, l.~41 and l.~46.) Done.
