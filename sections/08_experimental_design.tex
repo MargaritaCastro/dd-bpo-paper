@@ -21,7 +21,7 @@ for each $v\in V_S$ and
 $
 \omega_e=2^{-|e|}
 $
-for each $e\in E_S$. \cpreview{This point is the geometric center of $\mathcal{S}_{G_S}$ (i.e., the mean of its points), which is the interior point suggested in~\cite{tjandraatmadjaVanHoeve2019target}.}
+for each $e\in E_S$. \crev{This point is the geometric center of $\mathcal{S}_{G_S}$ (i.e., the mean of its points), which is the interior point suggested in~\cite{tjandraatmadjaVanHoeve2019target}.}
 
 Our methodology is implemented in Python 3.11.15 using Gurobi 13.0.1, with a 3600\,s time limit across all experiments. We use a single-thread (i.e., \texttt{Threads=1}), set \texttt{PreCrush=1} to allow user cuts to be translated through presolve, and deactivate native cuts in Gurobi (i.e., \texttt{Cuts=0}, \texttt{MIPSepCuts=0}, and \texttt{CutPasses=0}) to avoid interference of external cuts in our comparisons. The experiments were run on the \textit{Ingeniería UC Cluster} using SLURM, equipped with an AMD EPYC 9354 processor and 256\,GB of RAM.
 
