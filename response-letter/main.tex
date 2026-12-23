@@ -188,7 +188,7 @@ Corrected. The sentence, now in the proof of Proposition~4 in Section~4.2, reads
 }
 
 \cresponse{
-TODO
+\cpreview{We thank the reviewer for this suggestion. Section~5 now states that model~(4) has $|A|+2$ constraints and $|V|+|E|+|N|$ variables and that, since LPs can be solved in polynomial time (Khachiyan, 1979), the separation problem over $\mathit{MP}_G$ can be solved in time polynomial in the size of model~(4).}
 }
 
 \ccomment{
@@ -198,7 +198,7 @@ Isn't there a correspondence between tight arcs (for your certificate) and tight
 }
 
 \cresponse{
-TODO
+\cpreview{We thank the reviewer for these two questions. For the first one, an extreme point of the polar can be constructed by reoptimizing model~(4) over its optimal face, as proposed by Tjandraatmadja and van Hoeve (2019), and the last paragraph of Section~5 now mentions this alternative. Our implementation does not apply this step: it uses the solution returned by the LP solver and checks whether each cut is facet-defining with Algorithm~3 (Section~7). For the second one, the correspondence only holds in one direction. Every arc on a tight root-terminal path satisfies (4b) or (4c) with equality, but an arc whose constraint is binding does not necessarily lie on a tight path. Moreover, the binding constraints of a basic solution are linearly independent in the space of the variables $(\mathbf u,\boldsymbol\theta)$, which does not give $|V|+|E|$ affinely independent points on the face of the cut. Thus, a basic solution of model~(4) does not certify that the cut is facet-defining, and we use Algorithm~3 to compute the dimension of its face.}
 }
 
 \ccomment{
@@ -206,7 +206,7 @@ TODO
 }
 
 \cresponse{
-TODO
+\cpreview{We agree with the reviewer. The last paragraph of Section~5 now states that model~(4) is an extended formulation of the polar and that its extreme points need not project to extreme points of the polar.}
 }
 
 \ccomment{
@@ -388,7 +388,7 @@ We agree with the reviewer. Theorem~1 is now Proposition~1 in Section~4.1, and i
 }
 
 \cresponse{
-TODO
+\cpreview{We agree with the reviewer that this result follows directly from the size of the formulation, so we state it in the text of Section~5 and not as a proposition. The new version says that the separation problem over $\mathit{MP}_G$ can be solved in time polynomial in the size of model~(4), and that this size can be exponential in $|V|$. It also gives the scope of the result: the procedure is polynomial for the structures with polynomial-size DDs of Section~4.3, whose vertex orders are given explicitly, and for local supports of limited size (Section~6).}
 }
 
 \ccomment{
@@ -440,7 +440,9 @@ We thank the reviewer for this comment. Section~4.2 now defines the two graphs t
 }
 
 \cresponse{
-TODO
+\cpreview{We thank the reviewer for these comments. A simplex vertex of model~(4) does not always project to an extreme point of the polar, and the last paragraph of Section~5 now says so, following Tjandraatmadja and van Hoeve (2019). The projection can fail to be an extreme point only when the optimal $\mathbf u$ is not unique, and in that case the inequality is still valid and cuts off $\bar{\mathbf z}$. We do not check the uniqueness of the optimum, and our implementation does not enforce extremality: it uses the solution returned by the LP solver and checks whether each cut is facet-defining with Algorithm~3 (Section~7). Section~5 also mentions that an extreme point can be recovered by reoptimizing model~(4) over its optimal face.}
+
+\todomc{Pending: soften ``separates a facet-defining cut'' in the abstract, and state in the introduction (p.~3, l.~2--5) that cuts that are not facet-defining are still valid.}
 }
 
 \ccomment{
